@@ -19,28 +19,28 @@
           },
           colors: {
             crimson: {
-              50: '#FFF1F2',
-              100: '#FFE4E6',
-              200: '#FECDD3',
-              500: '#DC143C',
-              600: '#B8001F',
-              700: '#990011',
-              800: '#7A000E',
-              900: '#59000A',
+              50: '#FEF2F2',
+              100: '#FEE2E2',
+              200: '#FECACA',
+              500: '#DC2626',
+              600: '#B91C1C',
+              700: '#991B1B',
+              800: '#7F1D1D',
+              900: '#450A0A',
             },
             beige: {
               50: '#FAF7F2',
-              100: '#F5EFE6',
-              200: '#EFE5D8',
-              300: '#E6D8C5',
-              400: '#D4BFA3',
+              100: '#F3ECE2',
+              200: '#E8DFD3',
+              300: '#D9CBB8',
+              400: '#C4B29B',
             },
             obsidian: {
-              700: '#262626',
-              800: '#1F1F1F',
-              850: '#171717',
-              900: '#0D0D0D',
-              950: '#050505',
+              700: '#3F3F46',
+              800: '#27272A',
+              850: '#1C1917',
+              900: '#141414',
+              950: '#09090B',
             }
           }
         }
@@ -49,37 +49,36 @@
   </script>
   <style>
     body {
-      background-color: #F5EFE6;
-      color: #0D0D0D;
+      background-color: #FAF7F2;
+      color: #141414;
       overflow-x: hidden;
     }
     ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #EFE5D8;
+      background: #F3ECE2;
     }
     ::-webkit-scrollbar-thumb {
-      background: #990011;
+      background: #C4B29B;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #0D0D0D;
+      background: #991B1B;
     }
     .kbd-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 800;
+      font-size: 10px;
+      font-weight: 700;
       padding: 2px 6px;
-      border-radius: 6px;
-      background-color: #0D0D0D;
-      color: #F5EFE6;
-      border: 1px solid #3f3f46;
-      box-shadow: 0 2px 0 #990011;
+      border-radius: 5px;
+      background-color: #F3ECE2;
+      color: #141414;
+      border: 1px solid #D9CBB8;
       line-height: 1.1;
     }
     .kbd-badge-light {
@@ -87,25 +86,23 @@
       align-items: center;
       justify-content: center;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 800;
+      font-size: 10px;
+      font-weight: 700;
       padding: 2px 6px;
-      border-radius: 6px;
-      background-color: #F5EFE6;
-      color: #0D0D0D;
-      border: 1px solid #D4BFA3;
-      box-shadow: 0 2px 0 #0D0D0D;
+      border-radius: 5px;
+      background-color: #27272A;
+      color: #FAF7F2;
+      border: 1px solid #3F3F46;
       line-height: 1.1;
     }
     .product-card-focused {
-      outline: 4px solid #DC143C !important;
+      outline: 2px solid #B91C1C !important;
       outline-offset: 2px;
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px -8px rgba(153, 0, 17, 0.45) !important;
+      background-color: #FEF2F2 !important;
     }
     .cart-row-focused {
-      outline: 3px solid #0D0D0D !important;
-      background-color: #FFE4E6 !important;
+      outline: 2px solid #141414 !important;
+      background-color: #FAF7F2 !important;
     }
     @media print {
       body * { visibility: hidden; }
@@ -122,66 +119,66 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-crimson-700 selection:text-beige-50">
+<body class="min-h-screen flex flex-col selection:bg-crimson-100 selection:text-crimson-800">
 
-  <!-- ==================== TOP OBSIDIAN & CRIMSON HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-obsidian-900 text-beige-100 border-b-4 border-crimson-600 shadow-xl">
+  <!-- ==================== TOP MINIMAL INK & BEIGE HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm text-obsidian-900 border-b border-beige-200">
     <div class="max-w-[1650px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       
       <!-- Brand Logo & Malayalam Tagline -->
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-crimson-500 to-crimson-800 flex items-center justify-center shadow-lg border-2 border-beige-300/40 shrink-0">
-          <span class="font-black text-2xl tracking-tighter text-beige-50">Z</span>
+        <div class="w-10 h-10 rounded-lg bg-crimson-700 flex items-center justify-center shrink-0">
+          <span class="font-black text-xl tracking-tight text-white">Z</span>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-black text-xl sm:text-2xl tracking-wider text-beige-50">ZAIQAH</h1>
-            <span class="text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full bg-crimson-600 text-beige-50">POS LIVE</span>
+            <h1 class="font-black text-lg sm:text-xl tracking-tight text-obsidian-900">ZAIQAH</h1>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-beige-100 text-crimson-700 border border-beige-200">LIVE</span>
           </div>
-          <p class="font-malayalam text-xs sm:text-sm text-beige-300 font-semibold leading-tight">
+          <p class="font-malayalam text-xs text-obsidian-700 font-semibold leading-tight">
             "കണ്ടാൽ കൊതിക്കും, കഴിച്ചാൽ മറക്കില്ല"
           </p>
         </div>
       </div>
 
       <!-- Navigation Pills -->
-      <nav id="mainNav" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-1">
-        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap bg-crimson-600 text-beige-50 shadow">
+      <nav id="mainNav" class="flex items-center gap-1 overflow-x-auto max-w-full py-1 bg-beige-100 p-1 rounded-xl border border-beige-200">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap bg-crimson-700 text-white">
           <span>📊</span> Dashboard
         </button>
-        <button onclick="switchTab('pos')" data-tab="pos" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap bg-obsidian-800 text-beige-200 hover:bg-obsidian-700">
+        <button onclick="switchTab('pos')" data-tab="pos" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap text-obsidian-800 hover:bg-white">
           <span>⌨️</span> Cashier POS
         </button>
-        <button onclick="switchTab('kitchen')" data-tab="kitchen" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap bg-obsidian-800 text-beige-200 hover:bg-obsidian-700">
+        <button onclick="switchTab('kitchen')" data-tab="kitchen" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap text-obsidian-800 hover:bg-white">
           <span>🔥</span> Kitchen KOT
-          <span id="navKitchenBadge" class="px-1.5 py-0.2 text-[11px] font-black rounded-full bg-beige-200 text-obsidian-900">0</span>
+          <span id="navKitchenBadge" class="px-1.5 py-0.2 text-[10px] font-mono font-bold rounded-full bg-crimson-100 text-crimson-800">0</span>
         </button>
-        <button onclick="switchTab('pickup')" data-tab="pickup" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap bg-obsidian-800 text-beige-200 hover:bg-obsidian-700">
+        <button onclick="switchTab('pickup')" data-tab="pickup" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap text-obsidian-800 hover:bg-white">
           <span>🛎️</span> Pickup Screen
-          <span id="navPickupBadge" class="px-1.5 py-0.2 text-[11px] font-black rounded-full bg-emerald-400 text-obsidian-900">0</span>
+          <span id="navPickupBadge" class="px-1.5 py-0.2 text-[10px] font-mono font-bold rounded-full bg-emerald-100 text-emerald-900">0</span>
         </button>
-        <button onclick="switchTab('inventory')" data-tab="inventory" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap bg-obsidian-800 text-beige-200 hover:bg-obsidian-700">
+        <button onclick="switchTab('inventory')" data-tab="inventory" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap text-obsidian-800 hover:bg-white">
           <span>📦</span> Inventory
         </button>
-        <button onclick="switchTab('expenses')" data-tab="expenses" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap bg-obsidian-800 text-beige-200 hover:bg-obsidian-700">
+        <button onclick="switchTab('expenses')" data-tab="expenses" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap text-obsidian-800 hover:bg-white">
           <span>💸</span> Expenses
         </button>
-        <button onclick="switchTab('reports')" data-tab="reports" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap bg-obsidian-800 text-beige-200 hover:bg-obsidian-700">
+        <button onclick="switchTab('reports')" data-tab="reports" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap text-obsidian-800 hover:bg-white">
           <span>📈</span> Reports & Profit
         </button>
       </nav>
 
       <!-- Live Sync Status & Server Hub -->
       <div class="flex items-center gap-2">
-        <div id="syncIndicator" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian-800 border border-beige-400/30 text-xs">
-          <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-          <span id="syncLabel" class="text-beige-100 font-bold">Multi-Tab Sync Ready</span>
+        <div id="syncIndicator" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-beige-100 border border-beige-200 text-xs">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span id="syncLabel" class="text-obsidian-800 font-semibold">Multi-Tab Sync Ready</span>
         </div>
-        <button onclick="openSplitDeviceWindow()" title="Open second window to test Kitchen <-> Cashier sync" class="px-3 py-2 rounded-xl bg-beige-200 hover:bg-beige-100 text-obsidian-900 text-xs font-extrabold transition flex items-center gap-1.5 shadow">
+        <button onclick="openSplitDeviceWindow()" title="Open second window to test Kitchen <-> Cashier sync" class="px-3 py-1.5 rounded-lg bg-beige-100 hover:bg-beige-200 border border-beige-200 text-obsidian-900 text-xs font-bold transition flex items-center gap-1.5">
           <span>🖥️</span> <span class="hidden sm:inline">Split Screen</span>
         </button>
-        <button onclick="toggleBackendModal(true)" class="px-3 py-2 rounded-xl bg-crimson-700 hover:bg-crimson-600 border border-beige-300/30 text-xs font-extrabold text-beige-50 transition flex items-center gap-1.5 shadow">
-          <span>⚙️</span> <span class="hidden sm:inline">Sync & Server Code</span>
+        <button onclick="toggleBackendModal(true)" class="px-3 py-1.5 rounded-lg bg-obsidian-900 hover:bg-obsidian-800 text-xs font-bold text-white transition flex items-center gap-1.5">
+          <span>⚙️</span> <span class="hidden sm:inline">Sync & Server</span>
         </button>
       </div>
     </div>
@@ -194,89 +191,89 @@
   <main class="flex-1 max-w-[1650px] w-full mx-auto px-3 sm:px-6 py-5">
 
     <!-- ==================== 1. MAIN DASHBOARD ==================== -->
-    <section id="tab-dashboard" class="tab-panel space-y-6">
-      <div class="bg-beige-200 border-2 border-obsidian-900/15 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+    <section id="tab-dashboard" class="tab-panel space-y-5">
+      <div class="bg-white border border-beige-200 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span class="text-[11px] font-black uppercase tracking-widest text-crimson-700">OWNER LIVE COMMAND CENTER</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-obsidian-900 tracking-tight">ZAIQAH Daily Operations Overview</h2>
-          <p class="text-xs sm:text-sm text-obsidian-700">Live sales, expenses, profit margins, and active kitchen tokens synchronized across terminals.</p>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-crimson-700">OVERVIEW</span>
+          <h2 class="text-xl sm:text-2xl font-black text-obsidian-900 tracking-tight">ZAIQAH Daily Operations</h2>
+          <p class="text-xs sm:text-sm text-obsidian-700">Sales, expenses, profit, and kitchen token status across connected terminals.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <div class="flex items-center gap-2 text-xs bg-obsidian-900 text-beige-100 px-3.5 py-2.5 rounded-xl font-mono font-bold shadow">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-2 text-xs bg-beige-100 text-obsidian-900 border border-beige-200 px-3 py-2 rounded-lg font-mono font-semibold">
             <span>🕒</span>
             <span id="liveClock"></span>
           </div>
-          <button onclick="openResetDayModal()" class="px-4 py-2.5 rounded-xl bg-crimson-700 hover:bg-crimson-600 text-xs font-extrabold text-beige-50 shadow-md transition flex items-center gap-1.5 border border-obsidian-900">
+          <button onclick="openResetDayModal()" class="px-3.5 py-2 rounded-lg bg-crimson-700 hover:bg-crimson-800 text-xs font-bold text-white transition flex items-center gap-1.5">
             <span>🔄</span> Reset Day
           </button>
         </div>
       </div>
 
       <!-- 7 LIVE KPI CARDS -->
-      <div class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-3.5" id="dashboardKpis"></div>
+      <div class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-3" id="dashboardKpis"></div>
 
       <!-- CHARTS & TOP SELLERS -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Hourly Sales & Profit Chart -->
-        <div class="lg:col-span-7 bg-beige-50 border-2 border-beige-300 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+        <div class="lg:col-span-7 bg-white border border-beige-200 rounded-xl p-5 flex flex-col justify-between">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <h3 class="font-black text-lg text-obsidian-900">Hourly Sales & Profit Pulse</h3>
-              <p class="text-xs text-obsidian-700">Today's snack counter revenue vs estimated profit</p>
+              <h3 class="font-extrabold text-base text-obsidian-900">Hourly Sales & Profit</h3>
+              <p class="text-xs text-obsidian-700">Today's counter revenue vs estimated profit</p>
             </div>
-            <div class="flex items-center gap-4 text-xs font-bold">
-              <span class="flex items-center gap-1.5 text-obsidian-900"><span class="w-3 h-3 rounded-sm bg-crimson-600"></span> Revenue (₹)</span>
-              <span class="flex items-center gap-1.5 text-obsidian-900"><span class="w-3 h-3 rounded-sm bg-obsidian-900"></span> Est. Profit (₹)</span>
+            <div class="flex items-center gap-4 text-xs font-semibold text-obsidian-800">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-crimson-700"></span> Revenue</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-obsidian-900"></span> Est. Profit</span>
             </div>
           </div>
-          <div id="dashboardChartContainer" class="w-full h-64 flex items-end justify-between gap-2 pt-6 pb-2 px-3 bg-beige-200/70 rounded-xl border border-beige-300"></div>
+          <div id="dashboardChartContainer" class="w-full h-60 flex items-end justify-between gap-2 pt-5 pb-2 px-3 bg-beige-50 rounded-lg border border-beige-200"></div>
         </div>
 
         <!-- Best-Selling Items & Kitchen Stock-Out Monitor -->
-        <div class="lg:col-span-5 bg-beige-50 border-2 border-beige-300 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="lg:col-span-5 bg-white border border-beige-200 rounded-xl p-5 flex flex-col justify-between space-y-4">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <h3 class="font-black text-lg text-obsidian-900">🏆 Best-Selling Snacks</h3>
-              <span class="text-xs font-extrabold text-crimson-700 uppercase">By Units Sold</span>
+              <h3 class="font-extrabold text-base text-obsidian-900">Best-Selling Snacks</h3>
+              <span class="text-[11px] font-bold text-obsidian-700 uppercase">By Units</span>
             </div>
-            <div id="dashboardTopItems" class="space-y-2.5"></div>
+            <div id="dashboardTopItems" class="space-y-2"></div>
           </div>
 
-          <div class="pt-3 border-t-2 border-beige-300">
+          <div class="pt-3 border-t border-beige-200">
             <div class="flex items-center justify-between mb-2">
-              <h4 class="text-xs font-black uppercase tracking-wider text-crimson-700">⚠️ Kitchen Stock-Out Watch</h4>
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-crimson-700">Kitchen Stock-Out Watch</h4>
               <button onclick="switchTab('kitchen')" class="text-xs font-bold text-obsidian-900 hover:text-crimson-700 underline">Open Kitchen →</button>
             </div>
-            <div id="dashboardStockOutList" class="flex flex-wrap gap-2"></div>
+            <div id="dashboardStockOutList" class="flex flex-wrap gap-1.5"></div>
           </div>
         </div>
       </div>
 
       <!-- RECENT ORDERS TABLE -->
-      <div class="bg-beige-50 border-2 border-beige-300 rounded-2xl overflow-hidden shadow-sm">
-        <div class="p-5 bg-obsidian-900 text-beige-50 flex flex-wrap items-center justify-between gap-3">
+      <div class="bg-white border border-beige-200 rounded-xl overflow-hidden">
+        <div class="p-4 sm:px-5 bg-beige-100/70 border-b border-beige-200 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="font-black text-lg">Recent Live Orders</h3>
-            <p class="text-xs text-beige-300">Instant sync across Cashier POS, Kitchen KOT, and Pickup Board</p>
+            <h3 class="font-extrabold text-base text-obsidian-900">Recent Orders</h3>
+            <p class="text-xs text-obsidian-700">Live token feed across Cashier POS, Kitchen KOT, and Pickup</p>
           </div>
-          <button onclick="switchTab('pos')" class="px-4 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-xs font-extrabold text-beige-50 transition shadow">
-            + Open Cashier POS
+          <button onclick="switchTab('pos')" class="px-3.5 py-2 rounded-lg bg-crimson-700 hover:bg-crimson-800 text-xs font-bold text-white transition">
+            + New Order
           </button>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-beige-200 text-obsidian-900 text-[11px] font-black uppercase tracking-wider border-b-2 border-beige-300">
-                <th class="py-3 px-4">Token</th>
-                <th class="py-3 px-4">Customer</th>
-                <th class="py-3 px-4">Items Ordered</th>
-                <th class="py-3 px-4">Total</th>
-                <th class="py-3 px-4">Payment</th>
-                <th class="py-3 px-4">Kitchen Status</th>
-                <th class="py-3 px-4 text-right">Time</th>
+              <tr class="bg-beige-50 text-obsidian-700 text-[11px] font-bold uppercase tracking-wider border-b border-beige-200">
+                <th class="py-2.5 px-4">Token</th>
+                <th class="py-2.5 px-4">Customer</th>
+                <th class="py-2.5 px-4">Items</th>
+                <th class="py-2.5 px-4">Total</th>
+                <th class="py-2.5 px-4">Payment</th>
+                <th class="py-2.5 px-4">Status</th>
+                <th class="py-2.5 px-4 text-right">Time</th>
               </tr>
             </thead>
-            <tbody id="dashboardRecentOrders" class="divide-y divide-beige-300 text-sm"></tbody>
+            <tbody id="dashboardRecentOrders" class="divide-y divide-beige-200 text-sm"></tbody>
           </table>
         </div>
       </div>
@@ -286,51 +283,51 @@
     <section id="tab-pos" class="tab-panel hidden space-y-4">
 
       <!-- KEYBOARD SHORTCUT BAR / CHEAT SHEET -->
-      <div class="bg-obsidian-900 text-beige-100 border-2 border-crimson-600 rounded-2xl p-3 sm:px-5 shadow-lg">
+      <div class="bg-white border border-beige-200 rounded-xl p-3 sm:px-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-crimson-600 text-beige-50 text-xs font-black uppercase tracking-wider">⌨️ FULL KEYBOARD POS</span>
-            <span class="text-xs text-beige-300 hidden sm:inline">Operate 100% via keyboard or click optionally with mouse/touch</span>
+            <span class="px-2 py-0.5 rounded-md bg-crimson-50 text-crimson-700 border border-crimson-200 text-[11px] font-bold uppercase tracking-wider">Keyboard POS</span>
+            <span class="text-xs text-obsidian-700 hidden sm:inline">Operate with keyboard shortcuts or click with mouse/touch</span>
           </div>
-          <button onclick="toggleShortcutCheatSheet()" class="text-xs font-extrabold text-beige-200 hover:text-crimson-400 underline">
-            Toggle Full Shortcut Guide (<span class="kbd-badge-light">F1</span>)
+          <button onclick="toggleShortcutCheatSheet()" class="text-xs font-bold text-crimson-700 hover:text-crimson-800 underline">
+            Shortcut Guide (<span class="kbd-badge">F1</span>)
           </button>
         </div>
 
         <!-- Always-Visible Quick Hotkey Strip -->
-        <div class="mt-2.5 pt-2.5 border-t border-obsidian-700 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-          <span><span class="kbd-badge-light">/</span> or <span class="kbd-badge-light">F2</span> Search / Item #</span>
-          <span><span class="kbd-badge-light">↑↓←→</span> Move Grid</span>
-          <span><span class="kbd-badge-light">Enter</span> Add Item</span>
-          <span><span class="kbd-badge-light">1</span>–<span class="kbd-badge-light">9</span> Quick Add</span>
-          <span><span class="kbd-badge-light">[</span> <span class="kbd-badge-light">]</span> Select Cart Row</span>
-          <span><span class="kbd-badge-light">+</span> / <span class="kbd-badge-light">-</span> Qty</span>
-          <span><span class="kbd-badge-light">Del</span> Remove</span>
-          <span><span class="kbd-badge-light">Alt+N</span> Name</span>
-          <span><span class="kbd-badge-light">Alt+T</span> Token</span>
-          <span><span class="kbd-badge-light">Alt+P</span> Pay Mode</span>
-          <span class="text-crimson-300 font-bold"><span class="kbd-badge-light">Ctrl+Enter</span> / <span class="kbd-badge-light">F9</span> Confirm KOT</span>
+        <div class="mt-2 pt-2 border-t border-beige-200 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs text-obsidian-800">
+          <span><span class="kbd-badge">/</span> <span class="kbd-badge">F2</span> Search / #</span>
+          <span><span class="kbd-badge">↑↓←→</span> Grid</span>
+          <span><span class="kbd-badge">Enter</span> Add</span>
+          <span><span class="kbd-badge">1</span>–<span class="kbd-badge">9</span> Quick Add</span>
+          <span><span class="kbd-badge">[</span> <span class="kbd-badge">]</span> Cart Row</span>
+          <span><span class="kbd-badge">+</span> / <span class="kbd-badge">-</span> Qty</span>
+          <span><span class="kbd-badge">Del</span> Remove</span>
+          <span><span class="kbd-badge">Alt+N</span> Name</span>
+          <span><span class="kbd-badge">Alt+T</span> Token</span>
+          <span><span class="kbd-badge">Alt+P</span> Pay</span>
+          <span class="text-crimson-700 font-bold"><span class="kbd-badge">Ctrl+Enter</span> <span class="kbd-badge">F9</span> Send KOT</span>
         </div>
 
         <!-- Expandable Detailed Cheat Sheet Drawer -->
-        <div id="posShortcutDrawer" class="hidden mt-3 pt-3 border-t border-obsidian-700 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-beige-200">
-          <div class="bg-obsidian-850 p-3 rounded-xl border border-obsidian-700 space-y-1">
-            <div class="font-black text-crimson-400 uppercase">1. Finding & Adding Snacks</div>
-            <div>• Press <span class="kbd-badge-light">/</span> or <span class="kbd-badge-light">F2</span>, type item number (e.g. <strong>2</strong>) or name, and press <span class="kbd-badge-light">Enter</span> to add immediately.</div>
-            <div>• Press <span class="kbd-badge-light">1</span> through <span class="kbd-badge-light">9</span> anywhere outside text inputs to add the first 9 items in one keystroke.</div>
-            <div>• Use <span class="kbd-badge-light">↑</span> <span class="kbd-badge-light">↓</span> <span class="kbd-badge-light">←</span> <span class="kbd-badge-light">→</span> to highlight cards and <span class="kbd-badge-light">Enter</span> / <span class="kbd-badge-light">Space</span> to add.</div>
+        <div id="posShortcutDrawer" class="hidden mt-3 pt-3 border-t border-beige-200 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-obsidian-800">
+          <div class="bg-beige-50 p-3 rounded-lg border border-beige-200 space-y-1">
+            <div class="font-bold text-crimson-700 uppercase text-[11px]">Finding & Adding</div>
+            <div>• <span class="kbd-badge">/</span> or <span class="kbd-badge">F2</span> focuses search; type item # or name + <span class="kbd-badge">Enter</span>.</div>
+            <div>• Press <span class="kbd-badge">1</span>–<span class="kbd-badge">9</span> outside inputs for instant quick-add.</div>
+            <div>• Use <span class="kbd-badge">↑↓←→</span> to move and <span class="kbd-badge">Enter</span> / <span class="kbd-badge">Space</span> to add.</div>
           </div>
-          <div class="bg-obsidian-850 p-3 rounded-xl border border-obsidian-700 space-y-1">
-            <div class="font-black text-crimson-400 uppercase">2. Editing Cart by Keyboard</div>
-            <div>• Press <span class="kbd-badge-light">[</span> or <span class="kbd-badge-light">]</span> to move the black selection ring across items in the cart.</div>
-            <div>• Press <span class="kbd-badge-light">+</span> (or <span class="kbd-badge-light">=</span>) to increase quantity, and <span class="kbd-badge-light">-</span> to decrease quantity.</div>
-            <div>• Press <span class="kbd-badge-light">Delete</span> or <span class="kbd-badge-light">Backspace</span> (when outside text box) to remove the selected cart item.</div>
+          <div class="bg-beige-50 p-3 rounded-lg border border-beige-200 space-y-1">
+            <div class="font-bold text-crimson-700 uppercase text-[11px]">Cart Controls</div>
+            <div>• <span class="kbd-badge">[</span> and <span class="kbd-badge">]</span> select a line item in the cart.</div>
+            <div>• <span class="kbd-badge">+</span> / <span class="kbd-badge">=</span> increases quantity; <span class="kbd-badge">-</span> decreases quantity.</div>
+            <div>• <span class="kbd-badge">Delete</span> or <span class="kbd-badge">Backspace</span> removes the selected item.</div>
           </div>
-          <div class="bg-obsidian-850 p-3 rounded-xl border border-obsidian-700 space-y-1">
-            <div class="font-black text-crimson-400 uppercase">3. Customer, Payment & KOT</div>
-            <div>• <span class="kbd-badge-light">Alt+N</span> or <span class="kbd-badge-light">F4</span> jumps to Customer Name; <span class="kbd-badge-light">Alt+T</span> or <span class="kbd-badge-light">F6</span> jumps to Token #.</div>
-            <div>• <span class="kbd-badge-light">Alt+P</span> or <span class="kbd-badge-light">F8</span> cycles Cash / UPI / Card / Unpaid (or use <span class="kbd-badge-light">Alt+1..4</span>).</div>
-            <div>• <span class="kbd-badge-light">Ctrl+Enter</span> or <span class="kbd-badge-light">F9</span> confirms the order & sends KOT immediately.</div>
+          <div class="bg-beige-50 p-3 rounded-lg border border-beige-200 space-y-1">
+            <div class="font-bold text-crimson-700 uppercase text-[11px]">Checkout & KOT</div>
+            <div>• <span class="kbd-badge">Alt+N</span> (<span class="kbd-badge">F4</span>) Customer Name; <span class="kbd-badge">Alt+T</span> (<span class="kbd-badge">F6</span>) Token #.</div>
+            <div>• <span class="kbd-badge">Alt+P</span> (<span class="kbd-badge">F8</span>) cycles payment mode; <span class="kbd-badge">Alt+1..4</span> picks directly.</div>
+            <div>• <span class="kbd-badge">Ctrl+Enter</span> or <span class="kbd-badge">F9</span> confirms and sends KOT.</div>
           </div>
         </div>
       </div>
@@ -340,103 +337,95 @@
 
         <!-- LEFT: MENU ITEMS GRID (7/8 Cols) -->
         <div class="lg:col-span-7 xl:col-span-8 space-y-4">
-          <!-- Search / Quick-Code Input + Category Filter -->
-          <div class="bg-beige-50 border-2 border-beige-300 rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between shadow-sm">
+          <div class="bg-white border border-beige-200 rounded-xl p-3.5 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
             <div class="relative flex-1">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-obsidian-900 font-bold">🔍</span>
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-obsidian-700 text-xs">🔍</span>
               <input type="text" id="posSearchInput"
                      oninput="onPOSSearchInput()"
                      onkeydown="handlePOSSearchKeydown(event)"
-                     placeholder="Press '/' or F2 — Type item # (e.g. 1) or name & press Enter..."
-                     class="w-full pl-10 pr-24 py-2.5 rounded-xl bg-beige-100 border-2 border-obsidian-900/20 text-sm font-bold text-obsidian-900 placeholder-obsidian-700/60 focus:outline-none focus:border-crimson-600 focus:bg-white" />
-              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-obsidian-900 text-beige-100">ENTER = ADD</span>
+                     placeholder="Press '/' or F2 — Type item # or name & press Enter..."
+                     class="w-full pl-9 pr-20 py-2 rounded-lg bg-beige-50 border border-beige-300 text-sm font-semibold text-obsidian-900 placeholder-obsidian-700/60 focus:outline-none focus:border-crimson-700 focus:bg-white" />
+              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-beige-200 text-obsidian-800">ENTER</span>
             </div>
             <div id="posCategoryPills" class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0"></div>
           </div>
 
-          <!-- Food Items Grid -->
-          <div id="posMenuGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
+          <div id="posMenuGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3"></div>
         </div>
 
         <!-- RIGHT: BILLING CART & CHECKOUT (5/4 Cols) -->
-        <div class="lg:col-span-5 xl:col-span-4 bg-beige-50 border-2 border-obsidian-900 rounded-2xl p-5 sticky top-20 space-y-4 shadow-xl">
-          <div class="flex items-center justify-between border-b-2 border-beige-300 pb-3">
+        <div class="lg:col-span-5 xl:col-span-4 bg-white border border-beige-200 rounded-xl p-4 sm:p-5 sticky top-20 space-y-4">
+          <div class="flex items-center justify-between border-b border-beige-200 pb-3">
             <div>
-              <h2 class="font-black text-lg text-obsidian-900 flex items-center gap-2">
-                <span>🧾</span> Current Order Cart
-              </h2>
-              <p class="text-xs text-obsidian-700">Use <span class="kbd-badge">[</span> <span class="kbd-badge">]</span> <span class="kbd-badge">+</span> <span class="kbd-badge">-</span> or click</p>
+              <h2 class="font-extrabold text-base text-obsidian-900">Order Cart</h2>
+              <p class="text-xs text-obsidian-700"><span class="kbd-badge">[</span> <span class="kbd-badge">]</span> select • <span class="kbd-badge">+</span> <span class="kbd-badge">-</span> qty</p>
             </div>
-            <button onclick="clearCart()" class="text-xs font-extrabold text-crimson-700 hover:bg-crimson-100 px-3 py-1.5 rounded-xl border border-crimson-700/30 transition">
-              Clear Cart
+            <button onclick="clearCart()" class="text-xs font-bold text-crimson-700 hover:bg-crimson-50 px-2.5 py-1.5 rounded-lg border border-crimson-200 transition">
+              Clear
             </button>
           </div>
 
           <!-- STOCK-OUT CART BLOCKER ALERT -->
-          <div id="posStockOutAlert" class="hidden p-3.5 rounded-xl bg-crimson-700 text-beige-50 border-2 border-obsidian-900 space-y-1 shadow-lg">
-            <div class="flex items-center gap-2 font-black text-sm">
-              <span>🚨</span> ITEM MARKED OUT OF STOCK BY KITCHEN!
+          <div id="posStockOutAlert" class="hidden p-3 rounded-lg bg-crimson-50 text-crimson-900 border border-crimson-300 space-y-1">
+            <div class="font-bold text-xs text-crimson-800">
+              Item marked OUT OF STOCK by Kitchen
             </div>
-            <p id="posStockOutAlertText" class="text-xs leading-relaxed text-beige-100"></p>
+            <p id="posStockOutAlertText" class="text-xs leading-relaxed text-crimson-900"></p>
           </div>
 
           <!-- Customer Name & Manual Token Number -->
           <div class="grid grid-cols-12 gap-3">
             <div class="col-span-8">
-              <label for="posCustomerName" class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-obsidian-900 mb-1">
-                <span>Customer Name *</span>
+              <label for="posCustomerName" class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-obsidian-800 mb-1">
+                <span>Customer Name</span>
                 <span class="kbd-badge">Alt+N</span>
               </label>
               <input type="text" id="posCustomerName" placeholder="e.g. Rahul / Table 2"
-                     class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-obsidian-900/25 text-sm font-bold text-obsidian-900 placeholder-zinc-400 focus:outline-none focus:border-crimson-600" />
+                     class="w-full px-3 py-2 rounded-lg bg-beige-50 border border-beige-300 text-sm font-semibold text-obsidian-900 placeholder-obsidian-700/50 focus:outline-none focus:border-crimson-700 focus:bg-white" />
             </div>
             <div class="col-span-4">
-              <label for="posTokenNumber" class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-crimson-700 mb-1">
+              <label for="posTokenNumber" class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-crimson-700 mb-1">
                 <span>Token #</span>
                 <span class="kbd-badge">Alt+T</span>
               </label>
               <input type="number" id="posTokenNumber" min="1"
-                     class="w-full px-3 py-2.5 rounded-xl bg-white border-2 border-crimson-600 text-base font-mono font-black text-center text-crimson-700 focus:outline-none focus:ring-2 focus:ring-obsidian-900" />
+                     class="w-full px-2.5 py-2 rounded-lg bg-beige-50 border border-crimson-300 text-base font-mono font-extrabold text-center text-crimson-700 focus:outline-none focus:border-crimson-700 focus:bg-white" />
             </div>
           </div>
 
           <!-- Cart Line Items -->
-          <div id="posCartItems" class="max-h-[270px] overflow-y-auto space-y-2 pr-1"></div>
+          <div id="posCartItems" class="max-h-[260px] overflow-y-auto space-y-2 pr-0.5"></div>
 
           <!-- Payment Mode Selection -->
-          <div class="space-y-1.5 pt-2 border-t-2 border-beige-300">
+          <div class="space-y-1.5 pt-2 border-t border-beige-200">
             <div class="flex items-center justify-between">
-              <label class="text-[11px] font-black uppercase tracking-wider text-obsidian-900">Payment Option</label>
-              <span class="text-[11px] text-obsidian-700 font-semibold"><span class="kbd-badge">Alt+P</span> Cycle • <span class="kbd-badge">Alt+1..4</span></span>
+              <label class="text-[11px] font-bold uppercase tracking-wider text-obsidian-800">Payment Mode</label>
+              <span class="text-[11px] text-obsidian-700"><span class="kbd-badge">Alt+P</span></span>
             </div>
-            <div class="grid grid-cols-4 gap-2" id="posPaymentModes">
-              <button type="button" onclick="selectPayment('Cash')" data-pay="Cash" class="pay-btn py-2 px-2 rounded-xl text-xs font-extrabold border-2 bg-crimson-600 border-obsidian-900 text-beige-50 shadow">💵 Cash</button>
-              <button type="button" onclick="selectPayment('UPI')" data-pay="UPI" class="pay-btn py-2 px-2 rounded-xl text-xs font-extrabold border-2 bg-beige-200 border-beige-300 text-obsidian-900 hover:border-obsidian-900">📱 UPI</button>
-              <button type="button" onclick="selectPayment('Card')" data-pay="Card" class="pay-btn py-2 px-2 rounded-xl text-xs font-extrabold border-2 bg-beige-200 border-beige-300 text-obsidian-900 hover:border-obsidian-900">💳 Card</button>
-              <button type="button" onclick="selectPayment('Unpaid')" data-pay="Unpaid" class="pay-btn py-2 px-2 rounded-xl text-xs font-extrabold border-2 bg-beige-200 border-beige-300 text-crimson-800 hover:border-obsidian-900">⏳ Unpaid</button>
+            <div class="grid grid-cols-4 gap-1.5" id="posPaymentModes">
+              <button type="button" onclick="selectPayment('Cash')" data-pay="Cash" class="pay-btn py-2 px-2 rounded-lg text-xs font-bold border bg-crimson-700 border-crimson-700 text-white">Cash</button>
+              <button type="button" onclick="selectPayment('UPI')" data-pay="UPI" class="pay-btn py-2 px-2 rounded-lg text-xs font-bold border bg-beige-50 border-beige-200 text-obsidian-900 hover:border-beige-400">UPI</button>
+              <button type="button" onclick="selectPayment('Card')" data-pay="Card" class="pay-btn py-2 px-2 rounded-lg text-xs font-bold border bg-beige-50 border-beige-200 text-obsidian-900 hover:border-beige-400">Card</button>
+              <button type="button" onclick="selectPayment('Unpaid')" data-pay="Unpaid" class="pay-btn py-2 px-2 rounded-lg text-xs font-bold border bg-beige-50 border-beige-200 text-crimson-700 hover:border-crimson-300">Unpaid</button>
             </div>
           </div>
 
           <!-- Totals Box -->
-          <div class="bg-obsidian-900 text-beige-100 rounded-xl p-3.5 space-y-1.5 shadow-inner">
-            <div class="flex justify-between text-xs text-beige-300">
-              <span>Subtotal (<span id="posTotalCount">0</span> items)</span>
-              <span id="posSubtotal" class="font-mono font-bold text-beige-50">₹0.00</span>
+          <div class="bg-beige-50 border border-beige-200 rounded-xl p-3.5 space-y-1.5">
+            <div class="flex justify-between text-xs text-obsidian-700">
+              <span>Items (<span id="posTotalCount">0</span>)</span>
+              <span id="posSubtotal" class="font-mono font-semibold text-obsidian-900">₹0.00</span>
             </div>
-            <div class="flex justify-between text-xs text-beige-300">
-              <span>Tax / Packaging (Incl.)</span>
-              <span class="font-mono">₹0.00</span>
-            </div>
-            <div class="flex justify-between items-center pt-2 border-t border-obsidian-700">
-              <span class="text-sm font-black uppercase tracking-wide text-beige-50">Grand Total</span>
-              <span id="posGrandTotal" class="font-mono text-2xl font-black text-crimson-500">₹0.00</span>
+            <div class="flex justify-between items-center pt-2 border-t border-beige-200">
+              <span class="text-sm font-extrabold text-obsidian-900">Total</span>
+              <span id="posGrandTotal" class="font-mono text-xl font-black text-crimson-700">₹0.00</span>
             </div>
           </div>
 
           <!-- Confirm & Send to Kitchen KOT Button -->
           <button id="posConfirmBtn" onclick="confirmPOSOrder()"
-                  class="w-full py-3.5 px-5 rounded-xl bg-crimson-600 hover:bg-crimson-700 disabled:opacity-40 disabled:cursor-not-allowed text-beige-50 font-black text-sm tracking-wide uppercase shadow-lg border-2 border-obsidian-900 transition flex items-center justify-center gap-2">
-            <span>🔥 Confirm Order & Send KOT</span>
+                  class="w-full py-3 px-4 rounded-xl bg-crimson-700 hover:bg-crimson-800 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm transition flex items-center justify-center gap-2">
+            <span>Confirm & Send KOT</span>
             <span class="kbd-badge-light">Ctrl+Enter</span>
           </button>
         </div>
@@ -444,66 +433,61 @@
     </section>
 
     <!-- ==================== 3. KITCHEN ORDER TICKET (KOT) & STOCK-OUT SYSTEM ==================== -->
-    <section id="tab-kitchen" class="tab-panel hidden space-y-6">
-      <!-- Kitchen Header & Active Staff -->
-      <div class="bg-obsidian-900 text-beige-50 border-2 border-crimson-600 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-lg">
+    <section id="tab-kitchen" class="tab-panel hidden space-y-5">
+      <div class="bg-white border border-beige-200 rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div class="flex items-center gap-2.5">
-            <h2 class="text-2xl font-black">🔥 Kitchen Display & Live KOT</h2>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-crimson-600 text-beige-50">LIVE SYNC</span>
+          <div class="flex items-center gap-2">
+            <h2 class="text-xl sm:text-2xl font-black text-obsidian-900">Kitchen KOT</h2>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-crimson-50 text-crimson-700 border border-crimson-200">Live Sync</span>
           </div>
-          <p class="text-xs sm:text-sm text-beige-300 mt-0.5">Process incoming token orders and control live item Stock-Out status for Cashier terminals.</p>
+          <p class="text-xs sm:text-sm text-obsidian-700 mt-0.5">Manage token preparation status and toggle item Stock-Out availability for Cashier POS.</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3">
-          <div class="flex items-center gap-2 bg-obsidian-800 px-3.5 py-2 rounded-xl border border-beige-300/20">
-            <label for="kitchenStaffSelect" class="text-xs font-bold text-beige-300">👨‍🍳 Kitchen Staff:</label>
-            <select id="kitchenStaffSelect" onchange="updateActiveStaff(this.value)" class="bg-transparent text-xs font-black text-crimson-400 focus:outline-none">
-              <option value="Chef Faisal" class="bg-obsidian-900">Chef Faisal</option>
-              <option value="Chef Anjali" class="bg-obsidian-900">Chef Anjali</option>
-              <option value="Kitchen Station 1" class="bg-obsidian-900">Kitchen Station 1</option>
-              <option value="Shift Supervisor" class="bg-obsidian-900">Shift Supervisor</option>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-2 bg-beige-50 px-3 py-1.5 rounded-lg border border-beige-200">
+            <label for="kitchenStaffSelect" class="text-xs font-semibold text-obsidian-700">Staff:</label>
+            <select id="kitchenStaffSelect" onchange="updateActiveStaff(this.value)" class="bg-transparent text-xs font-bold text-obsidian-900 focus:outline-none">
+              <option value="Chef Faisal">Chef Faisal</option>
+              <option value="Chef Anjali">Chef Anjali</option>
+              <option value="Kitchen Station 1">Kitchen Station 1</option>
+              <option value="Shift Supervisor">Shift Supervisor</option>
             </select>
           </div>
-          <div class="flex gap-2 text-xs font-black">
-            <span class="px-3 py-2 rounded-xl bg-beige-200 text-obsidian-900">Preparing: <strong id="kotPreparingCount">0</strong></span>
-            <span class="px-3 py-2 rounded-xl bg-emerald-400 text-obsidian-900">Ready: <strong id="kotReadyCount">0</strong></span>
+          <div class="flex gap-2 text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-lg bg-beige-100 text-obsidian-900 border border-beige-200">Preparing: <strong id="kotPreparingCount">0</strong></span>
+            <span class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200">Ready: <strong id="kotReadyCount">0</strong></span>
           </div>
         </div>
       </div>
 
-      <!-- TWO-COLUMN LAYOUT: LEFT = KOT TICKETS | RIGHT = KITCHEN STOCK-OUT SYSTEM -->
-      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
 
         <!-- ACTIVE KOT TICKETS (7 Cols) -->
-        <div class="xl:col-span-7 space-y-4">
+        <div class="xl:col-span-7 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="font-black text-lg text-obsidian-900">Active Kitchen Order Tickets</h3>
-            <span class="text-xs font-bold text-obsidian-700">Customer names displayed in high-contrast BLACK FONT</span>
+            <h3 class="font-extrabold text-base text-obsidian-900">Active Order Tickets</h3>
+            <span class="text-xs text-obsidian-700">Customer names in black font</span>
           </div>
           <div id="kitchenOrdersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
 
         <!-- KITCHEN STOCK-OUT CONTROL PANEL (5 Cols) -->
-        <div class="xl:col-span-5 bg-beige-50 border-2 border-crimson-700 rounded-2xl p-5 space-y-4 shadow-xl">
-          <div class="border-b-2 border-beige-300 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-crimson-700 text-[10px] font-black uppercase tracking-wider text-beige-50">INSTANT POS SYNC</span>
-              <h3 class="font-black text-lg text-obsidian-900">Kitchen Stock-Out System</h3>
+        <div class="xl:col-span-5 bg-white border border-beige-200 rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="border-b border-beige-200 pb-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-extrabold text-base text-obsidian-900">Stock-Out Control</h3>
+              <span class="px-2 py-0.5 rounded bg-crimson-50 text-crimson-700 border border-crimson-200 text-[10px] font-bold uppercase">Instant Sync</span>
             </div>
-            <p class="text-xs text-obsidian-700 mt-1">Mark items temporarily unavailable without changing inventory stock counts. Updates Cashier POS immediately.</p>
+            <p class="text-xs text-obsidian-700 mt-1">Temporarily disable items on Cashier POS without altering inventory stock numbers.</p>
           </div>
 
-          <!-- Currently Out-of-Stock Highlight Box -->
-          <div id="kitchenOutOfStockSummary" class="p-3.5 rounded-xl bg-crimson-50 border-2 border-crimson-600 text-xs"></div>
+          <div id="kitchenOutOfStockSummary" class="p-3 rounded-lg bg-beige-50 border border-beige-200 text-xs"></div>
 
-          <!-- Item Toggle List -->
-          <div id="kitchenStockToggleList" class="space-y-2 max-h-[420px] overflow-y-auto pr-1"></div>
+          <div id="kitchenStockToggleList" class="space-y-2 max-h-[420px] overflow-y-auto pr-0.5"></div>
 
-          <!-- Audit Trail -->
-          <div class="pt-3 border-t-2 border-beige-300">
-            <h4 class="text-xs font-black uppercase tracking-wider text-obsidian-900 mb-2">📋 Availability Change Audit Log</h4>
-            <div id="stockOutAuditLog" class="space-y-1.5 max-h-36 overflow-y-auto text-[11px] font-mono bg-obsidian-900 text-beige-100 p-3 rounded-xl"></div>
+          <div class="pt-3 border-t border-beige-200">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-obsidian-700 mb-2">Recent Availability Changes</h4>
+            <div id="stockOutAuditLog" class="space-y-1.5 max-h-36 overflow-y-auto text-[11px] font-mono bg-beige-50 text-obsidian-800 p-3 rounded-lg border border-beige-200"></div>
           </div>
         </div>
 
@@ -511,150 +495,145 @@
     </section>
 
     <!-- ==================== 4. PICKUP / DELIVERY SCREEN ==================== -->
-    <section id="tab-pickup" class="tab-panel hidden space-y-6">
-      <div class="bg-obsidian-900 text-beige-50 border-b-4 border-crimson-600 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
-        <div class="flex items-center gap-4">
-          <div class="w-14 h-14 rounded-2xl bg-crimson-600 flex items-center justify-center text-3xl shadow">🛎️</div>
-          <div>
-            <h2 class="text-2xl sm:text-3xl font-black tracking-tight">ORDER PICKUP DISPLAY</h2>
-            <p class="font-malayalam text-sm text-beige-300 font-semibold">ZAIQAH — "കണ്ടാൽ കൊതിക്കും, കഴിച്ചാൽ മറക്കില്ല"</p>
-          </div>
+    <section id="tab-pickup" class="tab-panel hidden space-y-5">
+      <div class="bg-white border border-beige-200 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-obsidian-900 tracking-tight">Order Pickup Screen</h2>
+          <p class="font-malayalam text-xs sm:text-sm text-obsidian-700 font-semibold">ZAIQAH — "കണ്ടാൽ കൊതിക്കും, കഴിച്ചാൽ മറക്കില്ല"</p>
         </div>
-        <div class="flex items-center gap-3">
-          <div class="px-4 py-2 rounded-xl bg-emerald-400 text-obsidian-900 text-sm font-black">
-            Ready Now: <span id="pickupReadyCount" class="font-mono text-xl ml-1">0</span>
+        <div class="flex items-center gap-2.5">
+          <div class="px-3.5 py-2 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-bold">
+            Ready: <span id="pickupReadyCount" class="font-mono text-base font-black ml-1">0</span>
           </div>
-          <div class="px-4 py-2 rounded-xl bg-beige-200 text-obsidian-900 text-sm font-black">
-            Preparing: <span id="pickupPrepCount" class="font-mono text-xl ml-1">0</span>
+          <div class="px-3.5 py-2 rounded-lg bg-beige-100 text-obsidian-900 border border-beige-200 text-xs font-bold">
+            Preparing: <span id="pickupPrepCount" class="font-mono text-base font-black ml-1">0</span>
           </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- READY FOR PICKUP (8 Cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-8 space-y-3">
-          <div class="flex items-center gap-2 px-1">
-            <span class="w-3.5 h-3.5 rounded-full bg-emerald-600 animate-ping"></span>
-            <h3 class="text-xl font-black uppercase tracking-wider text-obsidian-900">Ready For Pickup — Please Collect</h3>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-obsidian-900">Ready For Pickup</h3>
           </div>
           <div id="pickupReadyGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
         </div>
 
-        <!-- PREPARING IN KITCHEN (4 Cols) -->
         <div class="lg:col-span-4 space-y-3">
-          <div class="flex items-center gap-2 px-1">
-            <span class="w-3.5 h-3.5 rounded-full bg-crimson-600"></span>
-            <h3 class="text-xl font-black uppercase tracking-wider text-crimson-700">Preparing in Kitchen</h3>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-crimson-700"></span>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-crimson-700">Preparing</h3>
           </div>
-          <div id="pickupPreparingList" class="space-y-3"></div>
+          <div id="pickupPreparingList" class="space-y-2.5"></div>
         </div>
       </div>
     </section>
 
     <!-- ==================== 5. INVENTORY MANAGEMENT ==================== -->
-    <section id="tab-inventory" class="tab-panel hidden space-y-6">
-      <div class="bg-beige-200 border-2 border-beige-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <section id="tab-inventory" class="tab-panel hidden space-y-5">
+      <div class="bg-white border border-beige-200 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-2xl font-black text-obsidian-900">📦 Snack Inventory & Menu Catalog</h2>
-          <p class="text-xs sm:text-sm text-obsidian-700">Confirmed orders automatically deduct stock. Low-stock alerts trigger automatically while keeping temporary Kitchen stock-out independent.</p>
+          <h2 class="text-xl sm:text-2xl font-black text-obsidian-900">Inventory & Menu</h2>
+          <p class="text-xs sm:text-sm text-obsidian-700">Stock decrements automatically on order confirmation; kitchen stock-out remains independent.</p>
         </div>
-        <button onclick="openProductModal()" class="px-4 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-beige-50 font-extrabold text-sm shadow transition">
-          + Add New Snack Item
+        <button onclick="openProductModal()" class="px-4 py-2 rounded-lg bg-crimson-700 hover:bg-crimson-800 text-white font-bold text-xs transition">
+          + Add Snack Item
         </button>
       </div>
 
-      <div class="bg-beige-50 border-2 border-beige-300 rounded-2xl overflow-hidden shadow-sm">
+      <div class="bg-white border border-beige-200 rounded-xl overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-obsidian-900 text-beige-100 text-[11px] font-black uppercase tracking-wider">
-                <th class="py-3.5 px-4">Hotkey & Item</th>
-                <th class="py-3.5 px-4">Category</th>
-                <th class="py-3.5 px-4">Cost Price</th>
-                <th class="py-3.5 px-4">Selling Price</th>
-                <th class="py-3.5 px-4">Unit Profit</th>
-                <th class="py-3.5 px-4">Stock Qty</th>
-                <th class="py-3.5 px-4">Kitchen Availability</th>
-                <th class="py-3.5 px-4 text-right">Actions</th>
+              <tr class="bg-beige-50 text-obsidian-700 text-[11px] font-bold uppercase tracking-wider border-b border-beige-200">
+                <th class="py-3 px-4">Item</th>
+                <th class="py-3 px-4">Category</th>
+                <th class="py-3 px-4">Cost Price</th>
+                <th class="py-3 px-4">Sell Price</th>
+                <th class="py-3 px-4">Margin</th>
+                <th class="py-3 px-4">Stock Qty</th>
+                <th class="py-3 px-4">Kitchen Status</th>
+                <th class="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody id="inventoryTableBody" class="divide-y divide-beige-300 text-sm"></tbody>
+            <tbody id="inventoryTableBody" class="divide-y divide-beige-200 text-sm"></tbody>
           </table>
         </div>
       </div>
     </section>
 
     <!-- ==================== 6. EXPENSE MANAGEMENT ==================== -->
-    <section id="tab-expenses" class="tab-panel hidden space-y-6">
-      <div class="bg-beige-200 border-2 border-beige-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <section id="tab-expenses" class="tab-panel hidden space-y-5">
+      <div class="bg-white border border-beige-200 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-2xl font-black text-obsidian-900">💸 Daily Expense Management</h2>
-          <p class="text-xs sm:text-sm text-obsidian-700">Record ingredient purchases, gas, packaging, and utility costs to calculate accurate net profit.</p>
+          <h2 class="text-xl sm:text-2xl font-black text-obsidian-900">Expenses</h2>
+          <p class="text-xs sm:text-sm text-obsidian-700">Track daily ingredients, gas, and packaging expenses for accurate net profit.</p>
         </div>
-        <div class="bg-obsidian-900 text-beige-50 px-4 py-2.5 rounded-xl font-mono text-sm font-black">
-          Total Recorded Expenses: <span id="expenseTotalBanner" class="text-crimson-400">₹0</span>
+        <div class="bg-beige-100 text-obsidian-900 border border-beige-200 px-3.5 py-2 rounded-lg font-mono text-xs font-bold">
+          Total Expenses: <span id="expenseTotalBanner" class="text-crimson-700 font-black">₹0</span>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 bg-beige-50 border-2 border-beige-300 rounded-2xl p-5 space-y-4 shadow-sm h-fit">
-          <h3 class="font-black text-lg text-obsidian-900">+ Add Daily Expense</h3>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-white border border-beige-200 rounded-xl p-5 space-y-4 h-fit">
+          <h3 class="font-extrabold text-base text-obsidian-900">Add Expense</h3>
           <form onsubmit="addExpense(event)" class="space-y-3">
             <div>
-              <label class="block text-xs font-black uppercase text-obsidian-900 mb-1">Expense Description *</label>
-              <input type="text" id="expDesc" required placeholder="e.g. Cooking Oil, Milk, Tea Powder" class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-beige-300 text-sm font-semibold text-obsidian-900 focus:outline-none focus:border-crimson-600" />
+              <label class="block text-[11px] font-bold uppercase text-obsidian-700 mb-1">Description</label>
+              <input type="text" id="expDesc" required placeholder="e.g. Cooking Oil, Milk, Tea Powder" class="w-full px-3 py-2 rounded-lg bg-beige-50 border border-beige-300 text-sm font-medium text-obsidian-900 focus:outline-none focus:border-crimson-700 focus:bg-white" />
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-black uppercase text-obsidian-900 mb-1">Amount (₹) *</label>
-                <input type="number" id="expAmount" required min="1" step="0.01" placeholder="250" class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-beige-300 text-sm font-mono font-bold text-obsidian-900 focus:outline-none focus:border-crimson-600" />
+                <label class="block text-[11px] font-bold uppercase text-obsidian-700 mb-1">Amount (₹)</label>
+                <input type="number" id="expAmount" required min="1" step="0.01" placeholder="250" class="w-full px-3 py-2 rounded-lg bg-beige-50 border border-beige-300 text-sm font-mono font-bold text-obsidian-900 focus:outline-none focus:border-crimson-700 focus:bg-white" />
               </div>
               <div>
-                <label class="block text-xs font-black uppercase text-obsidian-900 mb-1">Date *</label>
-                <input type="date" id="expDate" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-beige-300 text-sm font-semibold text-obsidian-900 focus:outline-none focus:border-crimson-600" />
+                <label class="block text-[11px] font-bold uppercase text-obsidian-700 mb-1">Date</label>
+                <input type="date" id="expDate" required class="w-full px-3 py-2 rounded-lg bg-beige-50 border border-beige-300 text-sm font-medium text-obsidian-900 focus:outline-none focus:border-crimson-700 focus:bg-white" />
               </div>
             </div>
-            <button type="submit" class="w-full py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-beige-50 font-black text-xs uppercase tracking-wider shadow transition">
-              Save Daily Expense
+            <button type="submit" class="w-full py-2.5 rounded-lg bg-crimson-700 hover:bg-crimson-800 text-white font-bold text-xs transition">
+              Save Expense
             </button>
           </form>
         </div>
 
-        <div class="lg:col-span-7 bg-beige-50 border-2 border-beige-300 rounded-2xl overflow-hidden shadow-sm">
-          <div class="p-4 bg-obsidian-900 text-beige-50 font-black text-sm flex justify-between items-center">
-            <span>Expense History Log</span>
-            <span id="expenseCountBadge" class="text-xs font-mono text-beige-300">0 entries</span>
+        <div class="lg:col-span-7 bg-white border border-beige-200 rounded-xl overflow-hidden">
+          <div class="p-4 bg-beige-50 border-b border-beige-200 font-bold text-xs uppercase tracking-wider text-obsidian-800 flex justify-between items-center">
+            <span>Expense History</span>
+            <span id="expenseCountBadge" class="font-mono text-obsidian-700">0 entries</span>
           </div>
-          <div class="divide-y divide-beige-300 max-h-[420px] overflow-y-auto" id="expenseHistoryList"></div>
+          <div class="divide-y divide-beige-200 max-h-[420px] overflow-y-auto" id="expenseHistoryList"></div>
         </div>
       </div>
     </section>
 
     <!-- ==================== 7. REPORTS & PROFIT TRACKING ==================== -->
-    <section id="tab-reports" class="tab-panel hidden space-y-6">
-      <div class="bg-beige-200 border-2 border-beige-300 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <section id="tab-reports" class="tab-panel hidden space-y-5">
+      <div class="bg-white border border-beige-200 rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 class="text-2xl font-black text-obsidian-900">📈 Sales Reports & Net Profit Analytics</h2>
-          <p class="text-xs sm:text-sm text-obsidian-700">Analyze daily, weekly, and monthly revenue, COGS, expenses, and export CSV accounting reports.</p>
+          <h2 class="text-xl sm:text-2xl font-black text-obsidian-900">Reports & Profit</h2>
+          <p class="text-xs sm:text-sm text-obsidian-700">Daily, weekly, and monthly revenue, cost of goods, expenses, and CSV export.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <div class="bg-obsidian-900 p-1 rounded-xl flex text-xs font-extrabold" id="reportPeriodPills">
-            <button onclick="setReportPeriod('daily')" data-period="daily" class="period-btn px-3 py-1.5 rounded-lg bg-crimson-600 text-beige-50">Daily (Today)</button>
-            <button onclick="setReportPeriod('weekly')" data-period="weekly" class="period-btn px-3 py-1.5 rounded-lg text-beige-300 hover:text-white">Weekly (7D)</button>
-            <button onclick="setReportPeriod('monthly')" data-period="monthly" class="period-btn px-3 py-1.5 rounded-lg text-beige-300 hover:text-white">Monthly (30D)</button>
+          <div class="bg-beige-100 border border-beige-200 p-1 rounded-lg flex text-xs font-bold" id="reportPeriodPills">
+            <button onclick="setReportPeriod('daily')" data-period="daily" class="period-btn px-3 py-1 rounded-md bg-crimson-700 text-white">Daily</button>
+            <button onclick="setReportPeriod('weekly')" data-period="weekly" class="period-btn px-3 py-1 rounded-md text-obsidian-700 hover:text-obsidian-900">Weekly</button>
+            <button onclick="setReportPeriod('monthly')" data-period="monthly" class="period-btn px-3 py-1 rounded-md text-obsidian-700 hover:text-obsidian-900">Monthly</button>
           </div>
-          <button onclick="exportReportCSV()" class="px-4 py-2.5 rounded-xl bg-obsidian-900 hover:bg-crimson-700 text-beige-50 font-extrabold text-xs flex items-center gap-2 shadow transition">
+          <button onclick="exportReportCSV()" class="px-3.5 py-2 rounded-lg bg-obsidian-900 hover:bg-obsidian-800 text-white font-bold text-xs flex items-center gap-1.5 transition">
             <span>📥</span> Export CSV
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="reportSummaryCards"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="reportSummaryCards"></div>
 
-      <div class="bg-beige-50 border-2 border-beige-300 rounded-2xl p-5 space-y-4 shadow-sm">
+      <div class="bg-white border border-beige-200 rounded-xl p-5 space-y-4">
         <div class="flex items-center justify-between">
-          <h3 class="font-black text-lg text-obsidian-900">🏆 Best-Selling Food Items Breakdown</h3>
-          <span class="text-xs font-bold text-obsidian-700">Revenue & Gross Profit Contribution</span>
+          <h3 class="font-extrabold text-base text-obsidian-900">Best-Selling Items</h3>
+          <span class="text-xs text-obsidian-700">Revenue & Gross Profit</span>
         </div>
         <div id="reportBestSellers" class="space-y-3"></div>
       </div>
@@ -663,22 +642,22 @@
   </main>
 
   <!-- ==================== ADD / EDIT PRODUCT MODAL ==================== -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden bg-obsidian-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-beige-50 border-2 border-obsidian-900 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between border-b-2 border-beige-300 pb-3">
-        <h3 id="productModalTitle" class="font-black text-lg text-obsidian-900">Add New Snack Item</h3>
-        <button onclick="closeProductModal()" class="text-obsidian-700 hover:text-crimson-700 text-2xl font-black leading-none">&times;</button>
+  <div id="productModal" class="fixed inset-0 z-50 hidden bg-obsidian-950/50 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white border border-beige-200 rounded-xl max-w-md w-full p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-beige-200 pb-3">
+        <h3 id="productModalTitle" class="font-extrabold text-base text-obsidian-900">Add Snack Item</h3>
+        <button onclick="closeProductModal()" class="text-obsidian-700 hover:text-crimson-700 text-xl font-bold leading-none">&times;</button>
       </div>
-      <form onsubmit="saveProductForm(event)" class="space-y-3.5">
+      <form onsubmit="saveProductForm(event)" class="space-y-3">
         <input type="hidden" id="prodId" />
         <div>
-          <label class="block text-xs font-black uppercase text-obsidian-900 mb-1">Snack Name *</label>
-          <input type="text" id="prodName" required placeholder="e.g. Pazham Pori" class="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-beige-300 text-sm font-bold text-obsidian-900 focus:border-crimson-600 focus:outline-none" />
+          <label class="block text-[11px] font-bold uppercase text-obsidian-700 mb-1">Name</label>
+          <input type="text" id="prodName" required placeholder="e.g. Pazham Pori" class="w-full px-3 py-2 rounded-lg bg-beige-50 border border-beige-300 text-sm font-semibold text-obsidian-900 focus:border-crimson-700 focus:bg-white focus:outline-none" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-black uppercase text-obsidian-900 mb-1">Category *</label>
-            <select id="prodCategory" class="w-full px-3 py-2 rounded-xl bg-white border-2 border-beige-300 text-sm font-bold text-obsidian-900 focus:border-crimson-600 focus:outline-none">
+            <label class="block text-[11px] font-bold uppercase text-obsidian-700 mb-1">Category</label>
+            <select id="prodCategory" class="w-full px-3 py-2 rounded-lg bg-beige-50 border border-beige-300 text-sm font-semibold text-obsidian-900 focus:border-crimson-700 focus:outline-none">
               <option value="Kerala Snacks">Kerala Snacks</option>
               <option value="Rolls & Puffs">Rolls & Puffs</option>
               <option value="Beverages">Beverages</option>
@@ -686,63 +665,81 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-black uppercase text-obsidian-900 mb-1">Emoji Icon</label>
-            <input type="text" id="prodEmoji" value="🥟" class="w-full px-3 py-2 rounded-xl bg-white border-2 border-beige-300 text-sm text-center text-obsidian-900" />
+            <label class="block text-[11px] font-bold uppercase text-obsidian-700 mb-1">Emoji</label>
+            <input type="text" id="prodEmoji" value="🥟" class="w-full px-3 py-2 rounded-lg bg-beige-50 border border-beige-300 text-sm text-center text-obsidian-900" />
           </div>
         </div>
         <div class="grid grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-black uppercase text-obsidian-900 mb-1">Cost Price (₹) *</label>
-            <input type="number" id="prodCost" required min="1" step="0.5" class="w-full px-3 py-2 rounded-xl bg-white border-2 border-beige-300 text-sm text-obsidian-900 font-mono font-bold" />
+            <label class="block text-[11px] font-bold uppercase text-obsidian-700 mb-1">Cost (₹)</label>
+            <input type="number" id="prodCost" required min="1" step="0.5" class="w-full px-3 py-2 rounded-lg bg-beige-50 border border-beige-300 text-sm text-obsidian-900 font-mono font-bold" />
           </div>
           <div>
-            <label class="block text-xs font-black uppercase text-obsidian-900 mb-1">Sell Price (₹) *</label>
-            <input type="number" id="prodPrice" required min="1" step="0.5" class="w-full px-3 py-2 rounded-xl bg-white border-2 border-beige-300 text-sm text-obsidian-900 font-mono font-bold" />
+            <label class="block text-[11px] font-bold uppercase text-obsidian-700 mb-1">Price (₹)</label>
+            <input type="number" id="prodPrice" required min="1" step="0.5" class="w-full px-3 py-2 rounded-lg bg-beige-50 border border-beige-300 text-sm text-obsidian-900 font-mono font-bold" />
           </div>
           <div>
-            <label class="block text-xs font-black uppercase text-obsidian-900 mb-1">Stock Qty *</label>
-            <input type="number" id="prodStock" required min="0" class="w-full px-3 py-2 rounded-xl bg-white border-2 border-beige-300 text-sm text-obsidian-900 font-mono font-bold" />
+            <label class="block text-[11px] font-bold uppercase text-obsidian-700 mb-1">Stock</label>
+            <input type="number" id="prodStock" required min="0" class="w-full px-3 py-2 rounded-lg bg-beige-50 border border-beige-300 text-sm text-obsidian-900 font-mono font-bold" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-black uppercase text-obsidian-900 mb-1">Image URL (Optional)</label>
-          <input type="url" id="prodImage" placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-beige-300 text-xs text-obsidian-900" />
+          <label class="block text-[11px] font-bold uppercase text-obsidian-700 mb-1">Image URL (Optional)</label>
+          <input type="url" id="prodImage" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 rounded-lg bg-beige-50 border border-beige-300 text-xs text-obsidian-900" />
         </div>
-        <div class="flex justify-end gap-2 pt-3 border-t-2 border-beige-300">
-          <button type="button" onclick="closeProductModal()" class="px-4 py-2 rounded-xl bg-beige-200 text-xs font-extrabold text-obsidian-900">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-xs font-extrabold text-beige-50">Save Product</button>
+        <div class="flex justify-end gap-2 pt-3 border-t border-beige-200">
+          <button type="button" onclick="closeProductModal()" class="px-3.5 py-2 rounded-lg bg-beige-100 hover:bg-beige-200 text-xs font-bold text-obsidian-900">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-crimson-700 hover:bg-crimson-800 text-xs font-bold text-white">Save</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- ==================== SAFE RESET DAY MODAL ==================== -->
-  <div id="resetDayModal" class="fixed inset-0 z-50 hidden bg-obsidian-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-beige-50 border-4 border-crimson-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center gap-3 border-b-2 border-beige-300 pb-3">
-        <div class="w-10 h-10 rounded-xl bg-crimson-600 text-beige-50 flex items-center justify-center text-xl font-black">⚠️</div>
-        <div>
-          <h3 class="font-black text-lg text-obsidian-900">Reset Day Confirmation</h3>
-          <p class="text-xs text-crimson-700 font-bold">Broadcasts live to all connected screens</p>
-        </div>
+  <div id="resetDayModal" class="fixed inset-0 z-50 hidden bg-obsidian-950/50 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white border border-beige-200 rounded-xl max-w-md w-full p-5 space-y-4 shadow-xl">
+      <div class="border-b border-beige-200 pb-3">
+        <h3 class="font-extrabold text-base text-obsidian-900">Reset Day Confirmation</h3>
+        <p class="text-xs text-crimson-700 font-semibold mt-0.5">Syncs across all connected devices</p>
       </div>
-      <div class="space-y-2 text-xs text-obsidian-900 leading-relaxed">
-        <p class="font-semibold">This safe daily reset will:</p>
-        <ul class="space-y-1.5 bg-beige-200 p-3.5 rounded-xl border border-beige-400 font-semibold">
-          <li class="text-crimson-800">• Clear today's active and completed orders</li>
-          <li class="text-crimson-800">• Clear today's expenses & stock-out audit logs</li>
-          <li class="text-obsidian-900">• Reset all menu items to AVAILABLE</li>
-          <li class="text-emerald-800 font-extrabold">✓ Keep all menu prices, cost prices, and inventory stock counts intact</li>
+      <div class="space-y-2 text-xs text-obsidian-800 leading-relaxed">
+        <ul class="space-y-1.5 bg-beige-50 p-3.5 rounded-lg border border-beige-200 font-medium">
+          <li class="text-crimson-700">• Clear today's orders and expenses</li>
+          <li class="text-crimson-700">• Clear stock-out logs and reset items to available</li>
+          <li class="text-obsidian-900 font-semibold">• Keep menu items, prices, costs, and stock counts intact</li>
         </ul>
       </div>
-      <div class="flex justify-end gap-2.5 pt-2 border-t-2 border-beige-300">
-        <button type="button" onclick="closeResetDayModal()" class="px-4 py-2.5 rounded-xl bg-beige-200 hover:bg-beige-300 text-xs font-extrabold text-obsidian-900">Cancel</button>
-        <button type="button" onclick="confirmResetDay()" class="px-5 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-xs font-black text-beige-50 shadow">Yes, Reset Day Now</button>
+      <div class="flex justify-end gap-2 pt-2 border-t border-beige-200">
+        <button type="button" onclick="closeResetDayModal()" class="px-3.5 py-2 rounded-lg bg-beige-100 hover:bg-beige-200 text-xs font-bold text-obsidian-900">Cancel</button>
+        <button type="button" onclick="confirmResetDay()" class="px-4 py-2 rounded-lg bg-crimson-700 hover:bg-crimson-800 text-xs font-bold text-white">Reset Day</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== FASTAPI + POSTGRESQL + WEBSOCKET SYNC HUB MODAL ==================== -->
+  <div id="backendModal" class="fixed inset-0 z-50 hidden bg-obsidian-950/55 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white border border-beige-200 rounded-xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 sm:px-5 bg-beige-50 text-obsidian-900 flex items-center justify-between border-b border-beige-200">
+        <div>
+          <h3 class="font-extrabold text-base">Multi-Device Sync: FastAPI + PostgreSQL + WebSockets</h3>
+          <p class="text-xs text-obsidian-700">Share live state across Cashier, Kitchen, Pickup, and Owner screens</p>
+        </div>
+        <button onclick="toggleBackendModal(false)" class="px-3 py-1.5 rounded-lg bg-beige-200 hover:bg-beige-300 text-obsidian-900 text-xs font-bold">Close</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs text-obsidian-900">
+        <div class="p-3.5 rounded-lg bg-beige-50 border border-beige-200 space-y-1">
+          <div class="font-bold text-crimson-700">Local Wi-Fi Setup</div>
+          <div>1. Place <code class="font-mono font-semibold bg-white px-1.5 py-0.5 rounded border border-beige-200">index.html</code> and <code class="font-mono font-semibold bg-white px-1.5 py-0.5 rounded border border-beige-200">main.py</code> in one folder.</div>
+          <div>2. Run <code class="font-mono font-semibold bg-obsidian-900 text-white px-2 py-0.5 rounded">pip install fastapi uvicorn websockets && uvicorn main:app --host 0.0.0.0 --port 8000</code></div>
+          <div>3. Open <code class="font-mono font-semibold bg-white px-1.5 py-0.5 rounded border border-beige-200">http://&lt;YOUR-PC-IP&gt;:8000</code> on other devices on the same network.</div>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-1.5">
+            <span class="font-bold text-obsidian-800 uppercase text-[11px]">main.py (FastAPI + WebSocket Server)</span>
+            <button onclick="copyCodeBlock('codePy')" class="px-2.5 py-1 rounded-md bg-obsidian-900 hover:bg-obsidian-800 text-white font-semibold text-[11px]">Copy</button>
+          </div>
+          <pre id="codePy" class="p-3.5 rounded-lg bg-obsidian-900 text-beige-100 font-mono overflow-x-auto text-[11px] leading-relaxed">from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException
   <div id="backendModal" class="fixed inset-0 z-50 hidden bg-obsidian-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
     <div class="bg-beige-50 border-2 border-obsidian-900 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="p-4 sm:p-5 bg-obsidian-900 text-beige-50 flex items-center justify-between border-b-4 border-crimson-600">
@@ -873,10 +870,10 @@ async def websocket_endpoint(ws: WebSocket):
 
         <div>
           <div class="flex justify-between items-center mb-1.5">
-            <span class="font-black text-crimson-700 uppercase">2. Cloud PostgreSQL Production Schema (schema.sql)</span>
-            <button onclick="copyCodeBlock('codeSql')" class="px-3 py-1 rounded-lg bg-obsidian-900 hover:bg-crimson-600 text-beige-50 font-bold text-[11px]">Copy schema.sql</button>
+            <span class="font-bold text-obsidian-800 uppercase text-[11px]">schema.sql (PostgreSQL)</span>
+            <button onclick="copyCodeBlock('codeSql')" class="px-2.5 py-1 rounded-md bg-obsidian-900 hover:bg-obsidian-800 text-white font-semibold text-[11px]">Copy</button>
           </div>
-          <pre id="codeSql" class="p-3.5 rounded-xl bg-obsidian-900 text-beige-100 font-mono overflow-x-auto text-[11px] leading-relaxed">CREATE TABLE products (
+          <pre id="codeSql" class="p-3.5 rounded-lg bg-obsidian-900 text-beige-100 font-mono overflow-x-auto text-[11px] leading-relaxed">CREATE TABLE products (
     id SERIAL PRIMARY KEY,
     name VARCHAR(120) NOT NULL,
     category VARCHAR(60) NOT NULL,
@@ -1153,9 +1150,9 @@ CREATE TABLE stock_audit_logs (
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         if (btn.dataset.tab === tabName) {
-          btn.className = 'nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap bg-crimson-600 text-beige-50 shadow';
+          btn.className = 'nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap bg-crimson-700 text-white';
         } else {
-          btn.className = 'nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap bg-obsidian-800 text-beige-200 hover:bg-obsidian-700';
+          btn.className = 'nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap text-obsidian-800 hover:bg-white';
         }
       });
       renderAll();
@@ -1243,20 +1240,20 @@ CREATE TABLE stock_audit_logs (
       const readyCount = appState.orders.filter(o => o.status === 'Ready').length;
 
       const kpis = [
-        { label: "Today's Sales", value: formatCurrency(totalRevenue), sub: `${totalOrders} orders today`, bg: 'bg-crimson-600 text-beige-50 border-obsidian-900', valColor: 'text-beige-50', subColor: 'text-beige-200' },
-        { label: "Total Orders", value: totalOrders, sub: 'Confirmed tokens', bg: 'bg-beige-50 text-obsidian-900 border-beige-300', valColor: 'text-crimson-700', subColor: 'text-obsidian-700' },
-        { label: "Total Revenue", value: formatCurrency(totalRevenue), sub: 'Gross counter sales', bg: 'bg-beige-50 text-obsidian-900 border-beige-300', valColor: 'text-obsidian-900', subColor: 'text-obsidian-700' },
-        { label: "Total Expenses", value: formatCurrency(todaysExpenses), sub: 'Daily operational cost', bg: 'bg-beige-50 text-obsidian-900 border-beige-300', valColor: 'text-amber-700', subColor: 'text-obsidian-700' },
-        { label: "Net Profit", value: formatCurrency(netProfit), sub: 'Revenue - COGS - Exp', bg: 'bg-obsidian-900 text-beige-50 border-crimson-600', valColor: netProfit >= 0 ? 'text-emerald-400' : 'text-crimson-400', subColor: 'text-beige-300' },
-        { label: "Orders Preparing", value: preparingCount, sub: 'In Kitchen KOT', bg: 'bg-beige-50 text-obsidian-900 border-beige-300', valColor: 'text-crimson-700', subColor: 'text-obsidian-700' },
-        { label: "Orders Ready", value: readyCount, sub: 'At Pickup Counter', bg: 'bg-beige-50 text-obsidian-900 border-beige-300', valColor: 'text-emerald-700', subColor: 'text-obsidian-700' }
+        { label: "Today's Sales", value: formatCurrency(totalRevenue), sub: `${totalOrders} orders`, bg: 'bg-white border-crimson-200', valColor: 'text-crimson-700', subColor: 'text-obsidian-700' },
+        { label: "Total Orders", value: totalOrders, sub: 'Confirmed tokens', bg: 'bg-white border-beige-200', valColor: 'text-obsidian-900', subColor: 'text-obsidian-700' },
+        { label: "Total Revenue", value: formatCurrency(totalRevenue), sub: 'Gross sales', bg: 'bg-white border-beige-200', valColor: 'text-obsidian-900', subColor: 'text-obsidian-700' },
+        { label: "Total Expenses", value: formatCurrency(todaysExpenses), sub: 'Daily costs', bg: 'bg-white border-beige-200', valColor: 'text-obsidian-900', subColor: 'text-obsidian-700' },
+        { label: "Net Profit", value: formatCurrency(netProfit), sub: 'After COGS & exp', bg: 'bg-beige-100 border-beige-300', valColor: netProfit >= 0 ? 'text-emerald-800' : 'text-crimson-700', subColor: 'text-obsidian-700' },
+        { label: "Preparing", value: preparingCount, sub: 'In kitchen', bg: 'bg-white border-beige-200', valColor: 'text-crimson-700', subColor: 'text-obsidian-700' },
+        { label: "Ready", value: readyCount, sub: 'At pickup', bg: 'bg-white border-beige-200', valColor: 'text-emerald-800', subColor: 'text-obsidian-700' }
       ];
 
       document.getElementById('dashboardKpis').innerHTML = kpis.map(k => `
-        <div class="${k.bg} border-2 rounded-2xl p-4 flex flex-col justify-between shadow-sm">
-          <span class="text-[11px] font-black uppercase tracking-wider opacity-85">${k.label}</span>
-          <div class="font-mono text-xl sm:text-2xl font-black ${k.valColor} my-1.5">${k.value}</div>
-          <span class="text-[11px] font-semibold ${k.subColor}">${k.sub}</span>
+        <div class="${k.bg} border rounded-xl p-3.5 flex flex-col justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-obsidian-700">${k.label}</span>
+          <div class="font-mono text-lg sm:text-xl font-black ${k.valColor} my-1">${k.value}</div>
+          <span class="text-[11px] ${k.subColor}">${k.sub}</span>
         </div>
       `).join('');
 
@@ -1271,15 +1268,15 @@ CREATE TABLE stock_audit_logs (
       ];
       const maxVal = Math.max(...slots.map(s => s.rev), 100);
       document.getElementById('dashboardChartContainer').innerHTML = slots.map(s => {
-        const revH = Math.round((s.rev / maxVal) * 165);
-        const profH = Math.round((s.prof / maxVal) * 165);
+        const revH = Math.round((s.rev / maxVal) * 150);
+        const profH = Math.round((s.prof / maxVal) * 150);
         return `
           <div class="flex-1 flex flex-col items-center gap-1.5">
-            <div class="w-full flex items-end justify-center gap-1.5 h-44">
-              <div style="height:${revH}px" title="Revenue: ₹${s.rev}" class="w-4 sm:w-6 rounded-t-md bg-crimson-600 border border-obsidian-900 transition-all duration-500"></div>
-              <div style="height:${profH}px" title="Profit: ₹${s.prof}" class="w-4 sm:w-6 rounded-t-md bg-obsidian-900 transition-all duration-500"></div>
+            <div class="w-full flex items-end justify-center gap-1 h-40">
+              <div style="height:${revH}px" title="Revenue: ₹${s.rev}" class="w-3.5 sm:w-5 rounded-t bg-crimson-700 transition-all duration-300"></div>
+              <div style="height:${profH}px" title="Profit: ₹${s.prof}" class="w-3.5 sm:w-5 rounded-t bg-obsidian-900 transition-all duration-300"></div>
             </div>
-            <span class="text-[11px] font-mono font-bold text-obsidian-900">${s.label}</span>
+            <span class="text-[11px] font-mono font-semibold text-obsidian-700">${s.label}</span>
           </div>
         `;
       }).join('');
@@ -1295,14 +1292,14 @@ CREATE TABLE stock_audit_logs (
       });
       const topList = Object.values(itemSalesMap).sort((a, b) => b.qty - a.qty).slice(0, 4);
       document.getElementById('dashboardTopItems').innerHTML = topList.map((item, idx) => `
-        <div class="flex items-center justify-between p-2.5 rounded-xl bg-beige-200/80 border border-beige-300">
+        <div class="flex items-center justify-between p-2.5 rounded-lg bg-beige-50 border border-beige-200">
           <div class="flex items-center gap-2.5">
-            <span class="w-6 h-6 rounded-lg bg-crimson-600 text-beige-50 font-mono text-xs font-black flex items-center justify-center">#${idx + 1}</span>
-            <span class="text-xs sm:text-sm font-extrabold text-obsidian-900">${item.name}</span>
+            <span class="w-5 h-5 rounded bg-beige-200 text-obsidian-900 font-mono text-[11px] font-bold flex items-center justify-center">${idx + 1}</span>
+            <span class="text-xs sm:text-sm font-bold text-obsidian-900">${item.name}</span>
           </div>
           <div class="text-right">
-            <div class="font-mono text-xs font-black text-crimson-700">${formatCurrency(item.rev)}</div>
-            <div class="text-[10px] font-bold text-obsidian-700">${item.qty} sold</div>
+            <div class="font-mono text-xs font-bold text-obsidian-900">${formatCurrency(item.rev)}</div>
+            <div class="text-[10px] text-obsidian-700">${item.qty} sold</div>
           </div>
         </div>
       `).join('');
@@ -1310,24 +1307,24 @@ CREATE TABLE stock_audit_logs (
       // Stock-Out Watch
       const outItems = appState.products.filter(p => p.isOutOfStock);
       document.getElementById('dashboardStockOutList').innerHTML = outItems.length
-        ? outItems.map(p => `<span class="px-2.5 py-1 rounded-lg bg-crimson-700 text-beige-50 text-xs font-extrabold">🚫 ${p.name}</span>`).join('')
-        : `<span class="text-xs text-emerald-800 font-bold">✅ All menu snacks are currently available.</span>`;
+        ? outItems.map(p => `<span class="px-2 py-0.5 rounded-md bg-crimson-50 text-crimson-800 border border-crimson-200 text-xs font-bold">${p.name}</span>`).join('')
+        : `<span class="text-xs text-emerald-800 font-medium">All items available</span>`;
 
       // Recent Orders Table
       const statusBadge = {
-        Preparing: 'bg-amber-200 text-obsidian-900 border-amber-500',
-        Ready: 'bg-emerald-300 text-obsidian-900 border-emerald-600',
-        Completed: 'bg-beige-200 text-obsidian-800 border-beige-400'
+        Preparing: 'bg-beige-100 text-crimson-800 border-beige-300',
+        Ready: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+        Completed: 'bg-beige-50 text-obsidian-700 border-beige-200'
       };
       document.getElementById('dashboardRecentOrders').innerHTML = [...appState.orders].reverse().slice(0, 8).map(o => `
-        <tr class="hover:bg-beige-200/60">
-          <td class="py-3 px-4 font-mono font-black text-crimson-700">#${o.token}</td>
-          <td class="py-3 px-4 font-extrabold text-obsidian-900">${o.customerName}</td>
-          <td class="py-3 px-4 text-xs font-semibold text-obsidian-800">${o.items.map(i => `${i.qty}× ${i.name}`).join(', ')}</td>
-          <td class="py-3 px-4 font-mono font-black text-obsidian-900">${formatCurrency(o.total)}</td>
-          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-obsidian-900 text-beige-50">${o.payment}</span></td>
-          <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full text-[11px] font-black border ${statusBadge[o.status] || ''}">${o.status}</span></td>
-          <td class="py-3 px-4 text-right font-mono text-xs font-bold text-obsidian-700">${formatTime(o.timestamp)}</td>
+        <tr class="hover:bg-beige-50">
+          <td class="py-2.5 px-4 font-mono font-bold text-crimson-700">#${o.token}</td>
+          <td class="py-2.5 px-4 font-semibold text-obsidian-900">${o.customerName}</td>
+          <td class="py-2.5 px-4 text-xs text-obsidian-700">${o.items.map(i => `${i.qty}× ${i.name}`).join(', ')}</td>
+          <td class="py-2.5 px-4 font-mono font-bold text-obsidian-900">${formatCurrency(o.total)}</td>
+          <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-beige-100 text-obsidian-800 border border-beige-200">${o.payment}</span></td>
+          <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${statusBadge[o.status] || ''}">${o.status}</span></td>
+          <td class="py-2.5 px-4 text-right font-mono text-xs text-obsidian-700">${formatTime(o.timestamp)}</td>
         </tr>
       `).join('');
     }
@@ -1693,9 +1690,9 @@ CREATE TABLE stock_audit_logs (
       selectedPayment = method;
       document.querySelectorAll('.pay-btn').forEach(btn => {
         if (btn.dataset.pay === method) {
-          btn.className = 'pay-btn py-2 px-2 rounded-xl text-xs font-extrabold border-2 bg-crimson-600 border-obsidian-900 text-beige-50 shadow';
+          btn.className = 'pay-btn py-2 px-2 rounded-lg text-xs font-bold border bg-crimson-700 border-crimson-700 text-white';
         } else {
-          btn.className = 'pay-btn py-2 px-2 rounded-xl text-xs font-extrabold border-2 bg-beige-200 border-beige-300 text-obsidian-900 hover:border-obsidian-900';
+          btn.className = 'pay-btn py-2 px-2 rounded-lg text-xs font-bold border bg-beige-50 border-beige-200 text-obsidian-900 hover:border-beige-400';
         }
       });
     }
@@ -1717,8 +1714,8 @@ CREATE TABLE stock_audit_logs (
 
       if (cart.length === 0) {
         cartContainer.innerHTML = `
-          <div class="py-9 text-center text-obsidian-700 text-xs font-bold border-2 border-dashed border-beige-300 rounded-xl bg-beige-100/70">
-            Press <span class="kbd-badge">1</span>–<span class="kbd-badge">9</span>, <span class="kbd-badge">Enter</span>, or click any item to add
+          <div class="py-8 text-center text-obsidian-700 text-xs border border-dashed border-beige-300 rounded-lg bg-beige-50">
+            Press <span class="kbd-badge">1</span>–<span class="kbd-badge">9</span>, <span class="kbd-badge">Enter</span>, or click a snack to add
           </div>
         `;
       } else {
@@ -1733,20 +1730,20 @@ CREATE TABLE stock_audit_logs (
 
           return `
             <div onclick="focusedCartIndex=${idx}; renderPOSCart()"
-                 class="p-3 rounded-xl border-2 flex items-center justify-between gap-2 cursor-pointer transition
+                 class="p-2.5 rounded-lg border flex items-center justify-between gap-2 cursor-pointer transition
                  ${isRowFocused ? 'cart-row-focused' : ''}
-                 ${prod.isOutOfStock ? 'bg-crimson-100 border-crimson-700' : 'bg-white border-beige-300'}">
+                 ${prod.isOutOfStock ? 'bg-crimson-50 border-crimson-300' : 'bg-white border-beige-200'}">
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5">
-                  <span class="font-extrabold text-xs sm:text-sm text-obsidian-900 truncate">${prod.name}</span>
-                  ${prod.isOutOfStock ? `<span class="px-1.5 py-0.5 rounded bg-crimson-700 text-[9px] font-black text-beige-50 uppercase">OUT OF STOCK</span>` : ''}
+                  <span class="font-bold text-xs sm:text-sm text-obsidian-900 truncate">${prod.name}</span>
+                  ${prod.isOutOfStock ? `<span class="px-1.5 py-0.5 rounded bg-crimson-700 text-[9px] font-bold text-white uppercase">Out of Stock</span>` : ''}
                 </div>
                 <div class="text-[11px] font-mono text-obsidian-700">${formatCurrency(prod.price)} × ${item.qty} = <strong class="text-obsidian-900">${formatCurrency(lineTotal)}</strong></div>
               </div>
-              <div class="flex items-center gap-1.5">
-                <button onclick="event.stopPropagation(); updateCartQty(${prod.id}, -1)" class="w-7 h-7 rounded-lg bg-obsidian-900 hover:bg-crimson-600 text-beige-50 font-black text-sm flex items-center justify-center">−</button>
-                <span class="w-6 text-center font-mono text-xs font-black text-obsidian-900">${item.qty}</span>
-                <button onclick="event.stopPropagation(); updateCartQty(${prod.id}, 1)" ${prod.isOutOfStock ? 'disabled' : ''} class="w-7 h-7 rounded-lg bg-obsidian-900 hover:bg-emerald-700 disabled:opacity-30 text-beige-50 font-black text-sm flex items-center justify-center">+</button>
+              <div class="flex items-center gap-1">
+                <button onclick="event.stopPropagation(); updateCartQty(${prod.id}, -1)" class="w-7 h-7 rounded-md bg-beige-100 hover:bg-beige-200 border border-beige-200 text-obsidian-900 font-bold text-sm flex items-center justify-center">−</button>
+                <span class="w-6 text-center font-mono text-xs font-bold text-obsidian-900">${item.qty}</span>
+                <button onclick="event.stopPropagation(); updateCartQty(${prod.id}, 1)" ${prod.isOutOfStock ? 'disabled' : ''} class="w-7 h-7 rounded-md bg-beige-100 hover:bg-beige-200 disabled:opacity-30 border border-beige-200 text-obsidian-900 font-bold text-sm flex items-center justify-center">+</button>
               </div>
             </div>
           `;
@@ -1759,7 +1756,7 @@ CREATE TABLE stock_audit_logs (
 
       if (outOfStockInCart.length > 0) {
         alertBox.classList.remove('hidden');
-        alertText.textContent = `Remove "${outOfStockInCart.join(', ')}" from the cart before confirming this order.`;
+        alertText.textContent = `Remove "${outOfStockInCart.join(', ')}" before confirming.`;
         confirmBtn.disabled = true;
       } else {
         alertBox.classList.add('hidden');
@@ -1916,65 +1913,65 @@ CREATE TABLE stock_audit_logs (
       const grid = document.getElementById('kitchenOrdersGrid');
       if (activeOrders.length === 0) {
         grid.innerHTML = `
-          <div class="md:col-span-2 p-12 rounded-2xl bg-beige-50 border-2 border-dashed border-beige-400 text-center space-y-2">
-            <div class="text-4xl">👨‍🍳</div>
-            <h4 class="font-black text-obsidian-900">No Active Kitchen Tickets</h4>
-            <p class="text-xs text-obsidian-700">New orders confirmed in the Cashier POS appear here automatically.</p>
+          <div class="md:col-span-2 p-10 rounded-xl bg-white border border-dashed border-beige-300 text-center space-y-1.5">
+            <div class="text-2xl">👨‍🍳</div>
+            <h4 class="font-bold text-sm text-obsidian-900">No Active Kitchen Tickets</h4>
+            <p class="text-xs text-obsidian-700">Confirmed POS orders appear here automatically.</p>
           </div>
         `;
       } else {
         grid.innerHTML = activeOrders.map(o => {
           const isReady = o.status === 'Ready';
           return `
-            <div class="rounded-2xl overflow-hidden border-2 ${isReady ? 'border-emerald-600' : 'border-crimson-700'} bg-beige-50 shadow-lg flex flex-col justify-between">
+            <div class="rounded-xl overflow-hidden border ${isReady ? 'border-emerald-300' : 'border-beige-200'} bg-white flex flex-col justify-between">
               <div>
-                <!-- High-Contrast Warm Beige / Emerald Header with STRICT BLACK FONT (#000000) Customer Name -->
-                <div class="p-3.5 ${isReady ? 'bg-emerald-300' : 'bg-beige-200'} border-b-2 border-obsidian-900/15 flex items-center justify-between gap-2">
+                <!-- Warm Beige Header with STRICT BLACK FONT (#000000) Customer Name -->
+                <div class="p-3.5 ${isReady ? 'bg-emerald-50' : 'bg-beige-100'} border-b border-beige-200 flex items-center justify-between gap-2">
                   <div>
-                    <span class="text-[10px] font-black uppercase tracking-wider block" style="color: #000000 !important;">CUSTOMER NAME</span>
-                    <div class="text-lg sm:text-xl font-black tracking-tight" style="color: #000000 !important;">
+                    <span class="text-[10px] font-bold uppercase tracking-wider block" style="color: #000000 !important;">CUSTOMER</span>
+                    <div class="text-lg font-black tracking-tight" style="color: #000000 !important;">
                       ${o.customerName}
                     </div>
                   </div>
                   <div class="text-right">
-                    <span class="text-[10px] font-black uppercase block" style="color: #000000 !important;">TOKEN</span>
-                    <span class="font-mono text-3xl font-black leading-none" style="color: #000000 !important;">#${o.token}</span>
+                    <span class="text-[10px] font-bold uppercase block" style="color: #000000 !important;">TOKEN</span>
+                    <span class="font-mono text-2xl font-black leading-none" style="color: #000000 !important;">#${o.token}</span>
                   </div>
                 </div>
 
                 <!-- Order Metadata -->
-                <div class="px-4 py-2 bg-obsidian-900 text-beige-100 flex items-center justify-between text-xs">
-                  <span class="font-mono">🕒 ${formatTime(o.timestamp)}</span>
-                  <span class="px-2 py-0.5 rounded font-black ${isReady ? 'bg-emerald-400 text-obsidian-900' : 'bg-crimson-600 text-beige-50'}">
-                    ${o.status.toUpperCase()}
+                <div class="px-4 py-2 bg-beige-50 border-b border-beige-200 flex items-center justify-between text-xs text-obsidian-700">
+                  <span class="font-mono">${formatTime(o.timestamp)}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold ${isReady ? 'bg-emerald-100 text-emerald-900' : 'bg-crimson-50 text-crimson-800'}">
+                    ${o.status}
                   </span>
-                  <span class="font-bold text-beige-300">${o.payment}</span>
+                  <span class="font-semibold">${o.payment}</span>
                 </div>
 
                 <!-- Ordered Food Items -->
-                <div class="p-4 space-y-2">
+                <div class="p-3.5 space-y-2">
                   ${o.items.map(it => `
-                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-beige-300">
-                      <span class="font-extrabold text-sm text-obsidian-900">${it.name}</span>
-                      <span class="px-2.5 py-0.5 rounded-lg bg-crimson-600 text-beige-50 font-mono font-black text-sm">× ${it.qty}</span>
+                    <div class="flex items-center justify-between p-2 rounded-lg bg-beige-50 border border-beige-200">
+                      <span class="font-semibold text-xs sm:text-sm text-obsidian-900">${it.name}</span>
+                      <span class="px-2 py-0.5 rounded bg-beige-200 text-obsidian-900 font-mono font-bold text-xs">× ${it.qty}</span>
                     </div>
                   `).join('')}
                 </div>
               </div>
 
               <!-- Kitchen Controls -->
-              <div class="p-3.5 bg-beige-200 border-t-2 border-beige-300 grid grid-cols-12 gap-2">
+              <div class="p-3 bg-beige-50 border-t border-beige-200 grid grid-cols-12 gap-2">
                 ${!isReady ? `
-                  <button onclick="updateOrderStatus('${o.id}', 'Ready')" class="col-span-8 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wide transition shadow">
-                    ✅ Mark Ready
+                  <button onclick="updateOrderStatus('${o.id}', 'Ready')" class="col-span-8 py-2 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition">
+                    Mark Ready
                   </button>
                 ` : `
-                  <button onclick="updateOrderStatus('${o.id}', 'Completed')" class="col-span-8 py-2.5 px-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-beige-50 font-black text-xs uppercase tracking-wide transition shadow">
-                    🤝 Handed Over
+                  <button onclick="updateOrderStatus('${o.id}', 'Completed')" class="col-span-8 py-2 px-3 rounded-lg bg-crimson-700 hover:bg-crimson-800 text-white font-bold text-xs transition">
+                    Handed Over
                   </button>
                 `}
-                <button onclick="printKOT('${o.id}')" class="col-span-4 py-2.5 px-2 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-beige-50 font-extrabold text-xs flex items-center justify-center gap-1">
-                  🖨️ Print
+                <button onclick="printKOT('${o.id}')" class="col-span-4 py-2 px-2 rounded-lg bg-white hover:bg-beige-100 border border-beige-300 text-obsidian-900 font-bold text-xs flex items-center justify-center gap-1">
+                  Print
                 </button>
               </div>
             </div>
@@ -1985,35 +1982,35 @@ CREATE TABLE stock_audit_logs (
       // Out-of-Stock Summary Banner
       const outItems = appState.products.filter(p => p.isOutOfStock);
       document.getElementById('kitchenOutOfStockSummary').innerHTML = outItems.length
-        ? `<div class="font-black text-crimson-800 mb-1">🚫 Currently Out of Stock (${outItems.length}):</div>
-           <div class="flex flex-wrap gap-1.5">${outItems.map(i => `<span class="px-2.5 py-0.5 rounded bg-crimson-700 text-beige-50 font-extrabold text-[11px]">${i.name}</span>`).join('')}</div>`
-        : `<span class="text-emerald-800 font-extrabold">✅ All items are currently AVAILABLE on Cashier POS.</span>`;
+        ? `<div class="font-bold text-crimson-800 mb-1.5">Out of Stock (${outItems.length}):</div>
+           <div class="flex flex-wrap gap-1.5">${outItems.map(i => `<span class="px-2 py-0.5 rounded bg-crimson-700 text-white font-bold text-[11px]">${i.name}</span>`).join('')}</div>`
+        : `<span class="text-emerald-800 font-semibold">All menu items are available.</span>`;
 
       document.getElementById('kitchenStockToggleList').innerHTML = appState.products.map(p => `
-        <div class="p-3 rounded-xl border-2 flex items-center justify-between gap-2 transition ${p.isOutOfStock ? 'bg-crimson-100 border-crimson-700' : 'bg-white border-beige-300'}">
+        <div class="p-2.5 rounded-lg border flex items-center justify-between gap-2 transition ${p.isOutOfStock ? 'bg-crimson-50/70 border-crimson-200' : 'bg-white border-beige-200'}">
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="text-base">${p.emoji || '🍽️'}</span>
-              <span class="font-extrabold text-xs sm:text-sm text-obsidian-900 truncate">${p.name}</span>
+              <span class="text-sm">${p.emoji || '🍽️'}</span>
+              <span class="font-bold text-xs sm:text-sm text-obsidian-900 truncate">${p.name}</span>
             </div>
-            <div class="text-[11px] text-obsidian-700 ml-6 font-semibold">Inventory Qty: <strong>${p.stock}</strong> • ${p.isOutOfStock ? '<span class="text-crimson-700 font-black">BLOCKED ON POS</span>' : '<span class="text-emerald-700 font-bold">Available</span>'}</div>
+            <div class="text-[11px] text-obsidian-700 ml-6">Stock: <strong>${p.stock}</strong> • ${p.isOutOfStock ? '<span class="text-crimson-700 font-bold">Out of Stock</span>' : '<span class="text-emerald-800 font-medium">Available</span>'}</div>
           </div>
           <button onclick="toggleKitchenStockOut(${p.id})"
-            class="px-3 py-2 rounded-xl font-black text-[11px] uppercase tracking-wider whitespace-nowrap transition shadow
+            class="px-3 py-1.5 rounded-lg font-bold text-[11px] whitespace-nowrap transition
             ${p.isOutOfStock
-              ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-              : 'bg-crimson-600 hover:bg-crimson-700 text-beige-50'}">
-            ${p.isOutOfStock ? '♻️ Restock / Available' : '🚫 Out of Stock'}
+              ? 'bg-emerald-700 hover:bg-emerald-800 text-white'
+              : 'bg-beige-100 hover:bg-crimson-50 text-crimson-700 border border-crimson-200'}">
+            ${p.isOutOfStock ? 'Restock' : 'Out of Stock'}
           </button>
         </div>
       `).join('');
 
       document.getElementById('stockOutAuditLog').innerHTML = appState.stockAuditLogs.slice(0, 12).map(log => `
-        <div class="flex items-center justify-between gap-2 border-b border-obsidian-700 pb-1">
+        <div class="flex items-center justify-between gap-2 border-b border-beige-200 pb-1 last:border-none">
           <span>
-            <strong class="${log.action.includes('OUT') ? 'text-crimson-400' : 'text-emerald-400'}">[${log.action}]</strong> ${log.itemName}
+            <strong class="${log.action.includes('OUT') ? 'text-crimson-700' : 'text-emerald-800'}">[${log.action}]</strong> ${log.itemName}
           </span>
-          <span class="text-beige-300 shrink-0">${log.staff} • ${log.time}</span>
+          <span class="text-obsidian-700 shrink-0">${log.staff} • ${log.time}</span>
         </div>
       `).join('');
     }
@@ -2029,29 +2026,29 @@ CREATE TABLE stock_audit_logs (
       const readyGrid = document.getElementById('pickupReadyGrid');
       if (readyOrders.length === 0) {
         readyGrid.innerHTML = `
-          <div class="sm:col-span-2 p-12 rounded-2xl bg-beige-50 border-2 border-dashed border-beige-400 text-center text-obsidian-700 font-bold text-sm">
-            No orders waiting at the pickup counter right now.
+          <div class="sm:col-span-2 p-10 rounded-xl bg-white border border-dashed border-beige-300 text-center text-obsidian-700 font-medium text-xs">
+            No orders waiting at pickup.
           </div>
         `;
       } else {
         readyGrid.innerHTML = readyOrders.map(o => `
-          <div class="rounded-2xl overflow-hidden bg-beige-50 border-4 border-crimson-600 shadow-xl flex flex-col justify-between">
+          <div class="rounded-xl overflow-hidden bg-white border-2 border-crimson-700 flex flex-col justify-between">
             <div>
-              <div class="bg-crimson-600 px-5 py-3 flex items-center justify-between text-beige-50">
-                <span class="text-xs font-black uppercase tracking-widest">READY FOR PICKUP</span>
-                <span class="font-mono text-3xl sm:text-4xl font-black">#${o.token}</span>
+              <div class="bg-crimson-700 px-4 py-2.5 flex items-center justify-between text-white">
+                <span class="text-[11px] font-bold uppercase tracking-wider">Ready For Pickup</span>
+                <span class="font-mono text-2xl sm:text-3xl font-black">#${o.token}</span>
               </div>
-              <div class="p-5 space-y-3">
+              <div class="p-4 space-y-3">
                 <div>
-                  <span class="text-[11px] font-black uppercase tracking-wider block" style="color: #000000 !important;">CUSTOMER NAME</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider block" style="color: #000000 !important;">Customer</span>
                   <!-- MANDATORY STRICT BLACK FONT (#000000) -->
-                  <div class="text-2xl sm:text-3xl font-black tracking-tight" style="color: #000000 !important;">
+                  <div class="text-xl sm:text-2xl font-black tracking-tight" style="color: #000000 !important;">
                     ${o.customerName}
                   </div>
                 </div>
-                <div class="border-t-2 border-beige-300 pt-2.5 space-y-1">
+                <div class="border-t border-beige-200 pt-2 space-y-1">
                   ${o.items.map(it => `
-                    <div class="flex justify-between text-sm font-extrabold" style="color: #000000 !important;">
+                    <div class="flex justify-between text-sm font-bold" style="color: #000000 !important;">
                       <span>${it.name}</span>
                       <span class="font-mono">× ${it.qty}</span>
                     </div>
@@ -2059,9 +2056,9 @@ CREATE TABLE stock_audit_logs (
                 </div>
               </div>
             </div>
-            <div class="p-3 bg-beige-200 border-t-2 border-beige-300">
-              <button onclick="updateOrderStatus('${o.id}', 'Completed')" class="w-full py-3 rounded-xl bg-obsidian-900 hover:bg-crimson-700 text-beige-50 font-black text-xs uppercase tracking-wider shadow transition">
-                ✔ Mark Completed & Remove
+            <div class="p-3 bg-beige-50 border-t border-beige-200">
+              <button onclick="updateOrderStatus('${o.id}', 'Completed')" class="w-full py-2.5 rounded-lg bg-obsidian-900 hover:bg-obsidian-800 text-white font-bold text-xs transition">
+                Mark Completed
               </button>
             </div>
           </div>
@@ -2070,16 +2067,16 @@ CREATE TABLE stock_audit_logs (
 
       const prepList = document.getElementById('pickupPreparingList');
       prepList.innerHTML = prepOrders.length === 0
-        ? `<div class="p-6 rounded-2xl bg-beige-50 border-2 border-beige-300 text-center text-xs font-bold text-obsidian-700">Kitchen queue clear</div>`
+        ? `<div class="p-6 rounded-xl bg-white border border-beige-200 text-center text-xs text-obsidian-700">No orders preparing</div>`
         : prepOrders.map(o => `
-          <div class="rounded-2xl bg-beige-200 border-2 border-obsidian-900 p-4 flex items-center justify-between shadow">
+          <div class="rounded-xl bg-white border border-beige-200 p-3.5 flex items-center justify-between">
             <div>
-              <span class="text-[10px] font-black uppercase block" style="color: #000000 !important;">PREPARING</span>
+              <span class="text-[10px] font-bold uppercase block" style="color: #000000 !important;">Preparing</span>
               <!-- MANDATORY STRICT BLACK FONT (#000000) -->
-              <div class="text-lg font-black" style="color: #000000 !important;">${o.customerName}</div>
-              <div class="text-xs font-bold mt-0.5" style="color: #000000 !important;">${o.items.length} item(s) • ${formatTime(o.timestamp)}</div>
+              <div class="text-base font-black" style="color: #000000 !important;">${o.customerName}</div>
+              <div class="text-xs mt-0.5" style="color: #000000 !important;">${o.items.length} item(s) • ${formatTime(o.timestamp)}</div>
             </div>
-            <div class="font-mono text-3xl font-black px-3 py-1.5 rounded-xl bg-crimson-600 text-beige-50">
+            <div class="font-mono text-2xl font-black px-3 py-1 rounded-lg bg-beige-100 border border-beige-200 text-crimson-700">
               #${o.token}
             </div>
           </div>
@@ -2266,25 +2263,25 @@ CREATE TABLE stock_audit_logs (
       const { orders, expenses, revenue, cogs, expenseTotal, netProfit } = getFilteredFinancials();
 
       document.getElementById('reportSummaryCards').innerHTML = `
-        <div class="bg-beige-50 border-2 border-beige-300 rounded-2xl p-4 shadow-sm">
-          <span class="text-xs font-black uppercase text-obsidian-700">Total Revenue (${reportPeriod})</span>
-          <div class="font-mono text-2xl font-black text-obsidian-900 mt-1">${formatCurrency(revenue)}</div>
-          <span class="text-[11px] font-bold text-obsidian-700">${orders.length} confirmed orders</span>
+        <div class="bg-white border border-beige-200 rounded-xl p-4">
+          <span class="text-[11px] font-bold uppercase text-obsidian-700">Revenue (${reportPeriod})</span>
+          <div class="font-mono text-xl font-black text-obsidian-900 mt-1">${formatCurrency(revenue)}</div>
+          <span class="text-[11px] text-obsidian-700">${orders.length} orders</span>
         </div>
-        <div class="bg-beige-50 border-2 border-beige-300 rounded-2xl p-4 shadow-sm">
-          <span class="text-xs font-black uppercase text-obsidian-700">Cost of Sold Items (COGS)</span>
-          <div class="font-mono text-2xl font-black text-obsidian-800 mt-1">${formatCurrency(cogs)}</div>
-          <span class="text-[11px] font-bold text-obsidian-700">Base ingredient cost</span>
+        <div class="bg-white border border-beige-200 rounded-xl p-4">
+          <span class="text-[11px] font-bold uppercase text-obsidian-700">Cost of Sold Items</span>
+          <div class="font-mono text-xl font-black text-obsidian-800 mt-1">${formatCurrency(cogs)}</div>
+          <span class="text-[11px] text-obsidian-700">Ingredient cost</span>
         </div>
-        <div class="bg-beige-50 border-2 border-amber-500 rounded-2xl p-4 shadow-sm">
-          <span class="text-xs font-black uppercase text-amber-800">Total Expenses</span>
-          <div class="font-mono text-2xl font-black text-amber-700 mt-1">${formatCurrency(expenseTotal)}</div>
-          <span class="text-[11px] font-bold text-obsidian-700">${expenses.length} recorded entries</span>
+        <div class="bg-white border border-beige-200 rounded-xl p-4">
+          <span class="text-[11px] font-bold uppercase text-obsidian-700">Expenses</span>
+          <div class="font-mono text-xl font-black text-crimson-700 mt-1">${formatCurrency(expenseTotal)}</div>
+          <span class="text-[11px] text-obsidian-700">${expenses.length} entries</span>
         </div>
-        <div class="bg-obsidian-900 text-beige-50 border-2 border-crimson-600 rounded-2xl p-4 shadow-sm">
-          <span class="text-xs font-black uppercase text-beige-300">Net Profit</span>
-          <div class="font-mono text-2xl font-black ${netProfit >= 0 ? 'text-emerald-400' : 'text-crimson-400'} mt-1">${formatCurrency(netProfit)}</div>
-          <span class="text-[11px] text-beige-300">Revenue − COGS − Expenses</span>
+        <div class="bg-beige-100 border border-beige-300 rounded-xl p-4">
+          <span class="text-[11px] font-bold uppercase text-obsidian-700">Net Profit</span>
+          <div class="font-mono text-xl font-black ${netProfit >= 0 ? 'text-emerald-800' : 'text-crimson-700'} mt-1">${formatCurrency(netProfit)}</div>
+          <span class="text-[11px] text-obsidian-700">Revenue − COGS − Expenses</span>
         </div>
       `;
 
@@ -2301,17 +2298,17 @@ CREATE TABLE stock_audit_logs (
       const topRev = ranked.length ? ranked[0].rev : 1;
 
       document.getElementById('reportBestSellers').innerHTML = ranked.length === 0
-        ? `<div class="text-xs font-bold text-obsidian-700 py-8 text-center">No sales recorded for this period.</div>`
+        ? `<div class="text-xs text-obsidian-700 py-6 text-center">No sales recorded for this period.</div>`
         : ranked.map(r => {
           const pct = Math.round((r.rev / topRev) * 100);
           return `
             <div class="space-y-1">
               <div class="flex justify-between text-xs">
-                <span class="font-extrabold text-obsidian-900">${r.name} <span class="text-obsidian-700 font-semibold">(${r.qty} sold)</span></span>
-                <span class="font-mono font-black text-crimson-700">${formatCurrency(r.rev)} <span class="text-emerald-800">(+${formatCurrency(r.profit)} profit)</span></span>
+                <span class="font-bold text-obsidian-900">${r.name} <span class="text-obsidian-700 font-normal">(${r.qty} sold)</span></span>
+                <span class="font-mono font-bold text-obsidian-900">${formatCurrency(r.rev)} <span class="text-emerald-800">(+${formatCurrency(r.profit)})</span></span>
               </div>
-              <div class="w-full h-2.5 rounded-full bg-beige-200 overflow-hidden border border-beige-300">
-                <div style="width:${pct}%" class="h-full bg-gradient-to-r from-crimson-600 to-obsidian-900 rounded-full"></div>
+              <div class="w-full h-2 rounded-full bg-beige-100 overflow-hidden">
+                <div style="width:${pct}%" class="h-full bg-crimson-700 rounded-full"></div>
               </div>
             </div>
           `;
