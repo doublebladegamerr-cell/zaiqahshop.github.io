@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ZAIQAH Café — Digital Menu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Fraunces & Noto Sans Malayalam -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-parchment: #FAF7F2;
+            --text-espresso: #1E1916;
+            --text-slate: #6E655F;
+            --accent-crimson: #8B1E24;
+            --border-warm: #E6DFD3;
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-parchment);
+            color: var(--text-espresso);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-serif-editorial {
+            font-family: 'Fraunces', Georgia, serif;
+        }
+
+        .font-ml {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+        }
+
+        @keyframes cardEnter {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-card-animate {
+            opacity: 0;
+            animation: cardEnter 0.4s var(--ease-out-expo) forwards;
+        }
+
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s var(--ease-out-expo);
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-panel {
+            transform: translateY(18px) scale(0.98);
+            opacity: 0;
+            transition: transform 0.32s var(--ease-out-expo), opacity 0.28s var(--ease-out-expo);
+        }
+
+        .modal-backdrop.open .modal-panel {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#8B1E24] selection:text-white">
+
+    <!-- Customer Digital Menu -->
+    <main class="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1E1916]">
+        <!-- Sticky Top Header -->
+        <header class="sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E6DFD3]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-extrabold text-lg shadow-sm shrink-0 bg-[#8B1E24]">
+                        Z
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-extrabold text-lg sm:text-xl tracking-tight text-[#1E1916] leading-none">ZAIQAH</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F2ECE1] text-[#8B1E24] border border-[#E6DFD3]">
+                                Eat • Enjoy • Repeat
+                            </span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs font-semibold text-[#8B1E24] mt-0.5 truncate">Kandal Kothikkum, Ruchichal Marakillah</p>
+                        <p class="font-ml text-[11px] text-[#6E655F] leading-tight truncate">കണ്ടാൽ കൊതിക്കും, രുചിച്ചാൽ മറക്കില്ല</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Search -->
+                <div class="relative hidden sm:block">
+                    <i data-lucide="search" class="w-4 h-4 text-[#6E655F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input id="search-desktop" type="text" placeholder="Search ZAIQAH menu..." class="pl-9 pr-3 py-2 w-60 rounded-xl bg-white border border-[#E6DFD3] text-xs font-medium text-[#1E1916] placeholder-[#6E655F] focus:outline-none focus:border-[#8B1E24] transition">
+                </div>
+            </div>
+
+            <!-- Category Tabs & Mobile Search -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-8 pb-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
+                <div class="relative sm:hidden">
+                    <i data-lucide="search" class="w-4 h-4 text-[#6E655F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input id="search-mobile" type="text" placeholder="Search snacks, desserts, wraps..." class="pl-9 pr-3 py-2 w-full rounded-xl bg-white border border-[#E6DFD3] text-xs font-medium text-[#1E1916] placeholder-[#6E655F] focus:outline-none focus:border-[#8B1E24]">
+                </div>
+            </div>
+        </header>
+
+        <!-- Menu Grid Section -->
+        <section class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div>
+                    <h1 id="category-heading" class="font-serif-editorial font-bold text-2xl sm:text-3xl tracking-tight text-[#1E1916]">All ZAIQAH Specials</h1>
+                    <p class="text-xs sm:text-sm text-[#6E655F] mt-1 flex items-center gap-2 flex-wrap">
+                        <span>Tap any item to view ingredients &amp; nutrition</span>
+                        <span class="text-[#D5CBB9]">•</span>
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DBEAFE] text-[#1D4ED8] border border-[#93C5FD] text-[11px] font-bold">
+                            <i data-lucide="snowflake" class="w-3 h-3"></i> Blue Cards = Dairy / Dessert
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0057FF] text-white border border-[#7AA7FF] text-[11px] font-bold">
+                            <i data-lucide="sparkles" class="w-3 h-3"></i> Z-Leban = Royal Blue &amp; White
+                        </span>
+                    </p>
+                </div>
+                <span id="item-count" class="px-3 py-1.5 rounded-full bg-[#F2ECE1] border border-[#E6DFD3] text-xs font-bold text-[#6E655F]">
+                    24 items
+                </span>
+            </div>
+
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <!-- Empty Search State -->
+            <div id="empty-state" class="hidden py-16 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-[#F2ECE1] mx-auto flex items-center justify-center text-[#8B1E24] mb-3">
+                    <i data-lucide="search-x" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-bold text-lg text-[#1E1916]">No matching items found</h3>
+                <p class="text-xs text-[#6E655F] mt-1">Try clearing your search or selecting another category.</p>
+                <button id="reset-btn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-[#8B1E24] text-white text-xs font-bold cursor-pointer">
+                    Show All Items
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-[#E6DFD3] bg-[#FAF7F2] py-5 px-4 sm:px-8 text-center">
+            <p class="text-xs font-semibold text-[#6E655F]">
+                ZAIQAH Café — <span class="text-[#8B1E24]">Kandal Kothikkum, Ruchichal Marakillah</span>
+            </p>
+        </footer>
+    </main>
+
+    <!-- Customer Item Detail Drawer -->
+    <div id="detail-modal" class="modal-backdrop fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-[#1E1916]/60 backdrop-blur-xs p-0 sm:p-4">
+        <div id="detail-panel" class="modal-panel bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-[#E6DFD3] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div id="detail-header" class="p-5 sm:p-6 border-b border-[#E6DFD3] flex items-start justify-between gap-3 shrink-0 bg-[#FAF7F2]">
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap mb-1.5">
+                        <span id="detail-category" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-[#8B1E24] border border-[#E6DFD3]">
+                            Category
+                        </span>
+                        <span id="detail-theme-badge" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold"></span>
+                    </div>
+                    <h2 id="detail-title" class="font-serif-editorial font-bold text-2xl sm:text-3xl text-[#1E1916] leading-tight">Item Name</h2>
+                </div>
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <span id="detail-price" class="font-extrabold text-xl px-4 py-1.5 rounded-2xl bg-white text-[#1E1916] border border-[#E6DFD3]">₹0</span>
+                    <button id="detail-close" type="button" class="w-10 h-10 rounded-full bg-white hover:bg-[#F2ECE1] border border-[#E6DFD3] text-[#1E1916] flex items-center justify-center transition cursor-pointer" aria-label="Close">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+                <p id="detail-description" class="text-sm text-[#6E655F] leading-relaxed"></p>
+
+                <div>
+                    <div class="flex items-center justify-between mb-2.5 gap-2 flex-wrap">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1E1916] flex items-center gap-1.5">
+                            <i data-lucide="leaf" class="w-3.5 h-3.5 text-[#8B1E24]"></i>
+                            <span>Fresh Ingredients</span>
+                        </h3>
+                        <span id="detail-allergens" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FAF7F2] border border-[#E6DFD3] text-[#6E655F]">
+                            Allergens: None
+                        </span>
+                    </div>
+                    <div id="detail-ingredients" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div id="detail-nutrition-box" class="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E6DFD3] space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1E1916] flex items-center gap-1.5">
+                            <i data-lucide="flame" class="w-3.5 h-3.5 text-[#8B1E24]"></i>
+                            <span>Nutritional Profile</span>
+                        </h3>
+                        <span id="detail-calories" class="font-extrabold text-sm text-[#8B1E24]">0 kcal</span>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-[#6E655F]">Protein</span>
+                                <span id="detail-protein" class="text-[#1E1916] font-bold">0g</span>
+                            </div>
+                            <div class="h-2 w-full rounded-full bg-[#E6DFD3] overflow-hidden">
+                                <div id="bar-protein" class="h-full rounded-full bg-[#8B1E24] transition-all duration-500" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-[#6E655F]">Carbohydrates</span>
+                                <span id="detail-carbs" class="text-[#1E1916] font-bold">0g</span>
+                            </div>
+                            <div class="h-2 w-full rounded-full bg-[#E6DFD3] overflow-hidden">
+                                <div id="bar-carbs" class="h-full rounded-full bg-[#1E1916] transition-all duration-500" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-[#6E655F]">Fats</span>
+                                <span id="detail-fat" class="text-[#1E1916] font-bold">0g</span>
+                            </div>
+                            <div class="h-2 w-full rounded-full bg-[#E6DFD3] overflow-hidden">
+                                <div id="bar-fat" class="h-full rounded-full bg-[#8B6F4E] transition-all duration-500" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end pt-1">
+                    <button id="detail-done" type="button" class="px-5 py-2.5 rounded-xl bg-[#8B1E24] text-white text-xs font-bold shadow-sm transition hover:opacity-95 cursor-pointer">
+                        Back to Menu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const MENU_ITEMS = [
+            { id: "z-leban", name: "Z-Leban", category: "Z-Leban", price: 99, isDairyOrDessert: true, isZLeban: true, description: "The signature Egyptian dessert from Z Leban — rich, creamy layered milk pudding topped with nuts, biscuit crumble, and sweet cream.", ingredients: ["Chilled Egyptian Milk Pudding", "Whipped Sweet Cream", "Crushed Pistachios & Nuts", "Caramelized Biscuit Crumble"], allergens: "Dairy, Nuts, Gluten", nutrition: { calories: 390, protein: 9, carbs: 46, fat: 18 } },
+            { id: "zleban-trio", name: "Trio", category: "Z-Leban", price: 130, isDairyOrDessert: true, isZLeban: true, description: "Z Leban Koshari Trio — three luscious rows of pistachio cream, dark chocolate ganache, and roasted nut crumble over silky milk pudding.", ingredients: ["Silky Milk Pudding Base", "Pistachio Cream & Crushed Pistachios", "Rich Chocolate Ganache", "Roasted Hazelnut Crumble"], allergens: "Dairy, Nuts, Soy", nutrition: { calories: 450, protein: 10, carbs: 49, fat: 23 } },
+            { id: "zleban-pistachio-lotus", name: "Pistachio Lotus", category: "Z-Leban", price: 130, isDairyOrDessert: true, isZLeban: true, description: "Z Leban Koshari — half caramelized Lotus Biscoff crumble with a whole Lotus biscuit and half roasted green pistachio cream.", ingredients: ["Creamy Milk Pudding", "Lotus Biscoff Spread & Biscuit", "Roasted Pistachio Sauce", "Crushed Iranian Pistachios"], allergens: "Dairy, Nuts, Gluten", nutrition: { calories: 460, protein: 9, carbs: 54, fat: 22 } },
+            { id: "zleban-kinder-nutella", name: "Kinder Nutella", category: "Z-Leban", price: 130, isDairyOrDessert: true, isZLeban: true, description: "Z Leban Koshari — creamy white base swirled with hazelnut chocolate/Nutella, Kinder-style milk chocolate, and crushed roasted nuts.", ingredients: ["Creamy White Milk Base", "Hazelnut Chocolate / Nutella Swirl", "Milk Chocolate Topping", "Crushed Roasted Nuts", "Sweet Cream"], allergens: "Dairy, Hazelnuts, Soy", nutrition: { calories: 465, protein: 10, carbs: 52, fat: 24 } },
+            { id: "zleban-pistachio-nutella", name: "Pistachio Nutella", category: "Z-Leban", price: 130, isDairyOrDessert: true, isZLeban: true, description: "Z Leban Koshari — generous half-and-half pairing of rich hazelnut Nutella chocolate and vibrant crushed pistachio cream.", ingredients: ["Chilled Milk Base", "Hazelnut Nutella Ganache", "Green Pistachio Cream", "Chopped Pistachios & Hazelnuts"], allergens: "Dairy, Nuts, Soy", nutrition: { calories: 470, protein: 11, carbs: 50, fat: 25 } },
+            { id: "zee-sundae", name: "Zee Sundae", category: "Desserts & Dairy", price: 40, isDairyOrDessert: true, description: "Signature fusion sundae — creamy vanilla ice cream layered with Lotte Choco Pie, crispy wafers, and warm gulab jamun.", ingredients: ["Creamy Vanilla Ice Cream", "Lotte Choco Pie", "Crispy Wafer Sticks", "Warm Gulab Jamun", "Chocolate Drizzle"], allergens: "Dairy, Gluten, Soy", nutrition: { calories: 420, protein: 6, carbs: 58, fat: 18 } },
+            { id: "brownie-sundae", name: "Brownie Sundae", category: "Desserts & Dairy", price: 25, isDairyOrDessert: true, description: "Warm fudgy brownie drizzled with rich sugar syrup and topped with a scoop of creamy vanilla ice cream.", ingredients: ["Fudgy Chocolate Brownie", "Caramelized Sugar Syrup", "Vanilla Ice Cream", "Rich Cocoa"], allergens: "Dairy, Gluten, Egg", nutrition: { calories: 345, protein: 5, carbs: 45, fat: 16 } },
+            { id: "bun-maska", name: "Bun Maska", category: "Desserts & Dairy", price: 24, isDairyOrDessert: true, description: "Soft sweet bakery bun generously slathered with creamy salted butter (maska).", ingredients: ["Soft Sweet Milk Bun", "Whipped Creamy Salted Butter (Maska)", "Light Cane Sugar Glaze"], allergens: "Dairy, Gluten", nutrition: { calories: 295, protein: 6, carbs: 31, fat: 16 } },
+            { id: "gulab-jamun", name: "Gulab Jamun", category: "Desserts & Dairy", price: 2, isDairyOrDessert: true, description: "Soft, golden-fried khoya milk-solid dumpling soaked in fragrant cardamom and rose-water syrup.", ingredients: ["Reduced Milk Solids (Khoya)", "Cardamom & Rose Syrup", "Pure Ghee"], allergens: "Dairy, Gluten", nutrition: { calories: 145, protein: 2, carbs: 22, fat: 5 } },
+            { id: "zaiqah-wrap", name: "Zaiqah Wrap", category: "Wraps & Sandwiches", price: 89, isDairyOrDessert: false, description: "House signature wrap made with crispy spiced chicken strips, soft rumali roti, creamy house sauces, and crunchy veggies.", ingredients: ["Crispy Spiced Chicken Strips", "Soft Rumali Roti", "Signature Garlic & Chili Sauces", "Crunchy Cabbage & Onions"], allergens: "Gluten, Egg, Soy", nutrition: { calories: 480, protein: 26, carbs: 44, fat: 21 } },
+            { id: "samun-sandwich", name: "Samun Sandwich", category: "Wraps & Sandwiches", price: 50, isDairyOrDessert: false, description: "Soft toasted samun bun loaded with fluffy spiced egg mix, crisp garden veggies, and creamy house sauces.", ingredients: ["Soft Samun Bun", "Spiced Egg Mix", "Crisp Cabbage, Onion & Tomato", "Creamy Mayo & House Sauces"], allergens: "Gluten, Egg", nutrition: { calories: 350, protein: 14, carbs: 36, fat: 16 } },
+            { id: "pani-puri", name: "Pani Puri", category: "Street Snacks", price: 40, isDairyOrDessert: false, description: "Crisp hollow puris filled with spiced potato-chickpea mash and served with chilled mint-coriander tangy water.", ingredients: ["Crispy Semolina Puris", "Spiced Potato & Chickpeas", "Mint-Coriander Tangy Pani", "Tamarind Chutney"], allergens: "Gluten", nutrition: { calories: 220, protein: 5, carbs: 36, fat: 6 } },
+            { id: "maggie-masala", name: "Maggie Masala", category: "Maggi Specials", price: 30, isDairyOrDessert: false, description: "Steaming hot street-style masala noodles tossed with garden veggies and ZAIQAH spice blend.", ingredients: ["Wheat Noodles", "Signature Masala Tastemaker", "Green Peas, Carrots & Onions", "Fresh Coriander"], allergens: "Gluten, Soy", nutrition: { calories: 310, protein: 8, carbs: 44, fat: 11 } },
+            { id: "maggie-omelette", name: "Maggie Omelette", category: "Maggi Specials", price: 45, isDairyOrDessert: false, description: "Hot masala noodles folded inside or topped with a golden toasted farm-egg omelette.", ingredients: ["Masala Noodles", "2 Toasted Farm Eggs", "Shallots & Green Chili", "Black Pepper & Coriander"], allergens: "Gluten, Egg, Soy", nutrition: { calories: 410, protein: 16, carbs: 45, fat: 18 } },
+            { id: "kerala-style-cutlet", name: "Kerala Style Cutlet", category: "Kerala Puffs & Cutlet", price: 25, isDairyOrDessert: false, description: "Traditional Kerala spiced mash cutlet coated in golden crunchy breadcrumbs.", ingredients: ["Spiced Potato & Vegetable Mash", "Crispy Breadcrumb Crust", "Ginger & Garlic", "Curry Leaves", "Malabar Garam Masala"], allergens: "Gluten", nutrition: { calories: 225, protein: 5, carbs: 26, fat: 11 } },
+            { id: "kerala-style-egg-puffs", name: "Kerala Style Egg Puffs", category: "Kerala Puffs & Cutlet", price: 25, isDairyOrDessert: false, description: "Flaky, buttery golden puff pastry stuffed with a spiced boiled egg half and caramelized onion masala.", ingredients: ["Flaky Puff Pastry", "Boiled Farm Egg", "Caramelized Onion Masala", "Curry Leaves", "Roasted Spices"], allergens: "Gluten, Egg", nutrition: { calories: 330, protein: 10, carbs: 29, fat: 19 } },
+            { id: "kerala-style-chicken-puffs", name: "Kerala Style Chicken Puffs", category: "Kerala Puffs & Cutlet", price: 28, isDairyOrDessert: false, description: "Crisp multi-layered puff pastry filled with peppery Malabar shredded chicken roast masala.", ingredients: ["Multi-Layered Puff Pastry", "Malabar Shredded Chicken Roast", "Shallots & Ginger", "Curry Leaves", "Tellicherry Black Pepper"], allergens: "Gluten", nutrition: { calories: 345, protein: 13, carbs: 28, fat: 20 } },
+            { id: "kerala-style-chicken-bonda", name: "Kerala Style Chicken Bonda", category: "Kerala Puffs & Cutlet", price: 15, isDairyOrDessert: false, description: "Crispy gram-flour batter fritter stuffed with spicy Kerala-style shredded chicken filling.", ingredients: ["Spicy Shredded Chicken", "Seasoned Gram Flour Batter", "Shallots & Green Chili", "Curry Leaves", "Fresh Coriander"], allergens: "Gram / Legumes", nutrition: { calories: 195, protein: 11, carbs: 16, fat: 9 } },
+            { id: "kolli-katch", name: "Kolli Katch", category: "Kannur Katch Specials", price: 20, isDairyOrDessert: false, description: "Kannur special snack — crispy golden-fried spiced tapioca (kappa) fritters with an irresistible evening crunch.", ingredients: ["Spiced Tapioca (Kolli / Kappa)", "Crushed Shallots & Chili", "Curry Leaves", "Roasted Cumin", "Crispy Coating"], allergens: "None", nutrition: { calories: 205, protein: 4, carbs: 28, fat: 9 } },
+            { id: "lotta-katch", name: "Lotta Katch", category: "Kannur Katch Specials", price: 20, isDairyOrDessert: false, description: "Kannur special snack — crunchy spiced Malabar batter-fried savory bites best enjoyed with hot tea.", ingredients: ["Kannur Spiced Batter", "Crunchy Lentil & Nut Mix", "Fresh Ginger & Garlic", "Curry Leaves", "House Masala"], allergens: "Peanuts / Legumes", nutrition: { calories: 215, protein: 6, carbs: 22, fat: 11 } },
+            { id: "omlete", name: "Omlete", category: "Omelet & Bread Varieties", price: 15, isDairyOrDessert: false, description: "Fluffy single farm-egg omelette pan-seared with finely chopped onions, green chilies, and fresh coriander.", ingredients: ["Farm Egg", "Finely Chopped Onions", "Green Chili & Coriander", "Crushed Black Pepper"], allergens: "Egg", nutrition: { calories: 135, protein: 7, carbs: 3, fat: 10 } },
+            { id: "double-omlete", name: "Double Omlete", category: "Omelet & Bread Varieties", price: 25, isDairyOrDessert: false, description: "Hearty double farm-egg omelette packed with crunchy veggies, green chili, and aromatic spices.", ingredients: ["2 Farm Eggs", "Onions, Tomatoes & Green Chili", "Fresh Coriander", "House Masala"], allergens: "Egg", nutrition: { calories: 245, protein: 14, carbs: 5, fat: 18 } },
+            { id: "bread-omelet", name: "Bread Omelet", category: "Omelet & Bread Varieties", price: 25, isDairyOrDessert: false, description: "Egg omlete with bread — toasted bread slices folded with a spiced veggie omelette.", ingredients: ["Golden Toasted Bread", "Spiced Veggie Omelette", "Onion & Coriander", "House Masala Sprinkle", "Table Butter"], allergens: "Gluten, Egg, Dairy", nutrition: { calories: 270, protein: 10, carbs: 27, fat: 13 } },
+            { id: "bread-with-double-omelet", name: "Bread with Double Omelet", category: "Omelet & Bread Varieties", price: 40, isDairyOrDessert: false, description: "Extra-filling double egg omelette folded inside butter-toasted bread slices with tangy chutney.", ingredients: ["2 Farm Eggs", "Butter-Toasted Bread Slices", "Spiced Onion & Herb Mix", "House Sauce"], allergens: "Gluten, Egg, Dairy", nutrition: { calories: 385, protein: 18, carbs: 29, fat: 21 } }
+        ];
+
+        let activeCategory = "All";
+        let searchQuery = "";
+
+        function renderCategories() {
+            const unique = new Set(MENU_ITEMS.map(i => i.category));
+            const categories = ["All", "Dairy & Desserts", ...unique];
+            const tabsEl = document.getElementById("category-tabs");
+
+            tabsEl.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                const isZLeban = cat === "Z-Leban";
+                const isDairy = cat === "Dairy & Desserts";
+
+                let classes = "bg-white text-[#6E655F] border-[#E6DFD3] hover:text-[#1E1916]";
+                if (isZLeban) {
+                    classes = isActive
+                        ? "bg-[#0057FF] text-white border-[#0057FF] shadow-xs"
+                        : "bg-[#EBF2FF] text-[#0057FF] border-[#7AA7FF] hover:bg-[#D6E6FF]";
+                } else if (isDairy) {
+                    classes = isActive
+                        ? "bg-[#1D4ED8] text-white border-[#1D4ED8] shadow-xs"
+                        : "bg-[#EFF6FF] text-[#1D4ED8] border-[#93C5FD] hover:bg-[#DBEAFE]";
+                } else if (isActive) {
+                    classes = "bg-[#8B1E24] text-white border-[#8B1E24] shadow-xs";
+                }
+
+                return `
+                    <button type="button" data-cat="${cat}" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition border cursor-pointer flex items-center gap-1.5 ${classes}">
+                        ${isZLeban ? `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i>` : ""}
+                        ${isDairy ? `<i data-lucide="snowflake" class="w-3.5 h-3.5"></i>` : ""}
+                        <span>${cat}</span>
+                    </button>
+                `;
+            }).join("");
+
+            tabsEl.querySelectorAll("[data-cat]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeCategory = btn.dataset.cat;
+                    renderCategories();
+                    renderMenu();
+                });
+            });
+            lucide.createIcons();
+        }
+
+        function renderMenu() {
+            const gridEl = document.getElementById("menu-grid");
+            const emptyEl = document.getElementById("empty-state");
+            const headingEl = document.getElementById("category-heading");
+            const countEl = document.getElementById("item-count");
+            const q = searchQuery.trim().toLowerCase();
+
+            const filtered = MENU_ITEMS.filter(item => {
+                let catMatch = true;
+                if (activeCategory === "Dairy & Desserts") catMatch = Boolean(item.isDairyOrDessert);
+                else if (activeCategory !== "All") catMatch = item.category === activeCategory;
+
+                const searchMatch = !q ||
+                    item.name.toLowerCase().includes(q) ||
+                    item.description.toLowerCase().includes(q) ||
+                    item.ingredients.some(ing => ing.toLowerCase().includes(q));
+                return catMatch && searchMatch;
+            });
+
+            headingEl.textContent = activeCategory === "All" ? "All ZAIQAH Specials" : activeCategory;
+            countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
+
+            if (filtered.length === 0) {
+                gridEl.innerHTML = "";
+                emptyEl.classList.remove("hidden");
+                return;
+            }
+
+            emptyEl.classList.add("hidden");
+            gridEl.innerHTML = filtered.map((item, idx) => {
+                const isZLeban = Boolean(item.isZLeban);
+                const isBlue = Boolean(item.isDairyOrDessert);
+
+                const cardClass = isZLeban
+                    ? "bg-[#EBF2FF] border-[#7AA7FF] hover:border-[#0057FF]"
+                    : isBlue
+                        ? "bg-[#EFF6FF] border-[#93C5FD] hover:border-[#3B82F6]"
+                        : "bg-white border-[#E6DFD3] hover:border-[#C5B9A5]";
+
+                const catColor = isZLeban ? "text-[#0057FF]" : isBlue ? "text-[#1D4ED8]" : "text-[#6E655F]";
+                const priceClass = isZLeban
+                    ? "bg-[#0057FF] text-white"
+                    : isBlue
+                        ? "bg-[#1D4ED8] text-white"
+                        : "bg-[#FAF7F2] text-[#1E1916] border border-[#E6DFD3]";
+                const borderLine = isZLeban ? "border-[#7AA7FF]" : isBlue ? "border-[#BFDBFE]" : "border-[#F2ECE1]";
+                const kcalChip = isZLeban
+                    ? "bg-white text-[#0057FF] border-[#7AA7FF]"
+                    : isBlue
+                        ? "bg-[#DBEAFE] text-[#1E40AF] border-[#93C5FD]"
+                        : "bg-[#FAF7F2] text-[#6E655F] border-[#E6DFD3]";
+                const ctaColor = isZLeban ? "text-[#0057FF]" : isBlue ? "text-[#1D4ED8]" : "text-[#8B1E24]";
+
+                return `
+                    <article data-id="${item.id}" style="animation-delay: ${Math.min(idx * 25, 300)}ms;" class="menu-card-animate group rounded-2xl border p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col justify-between cursor-pointer ${cardClass}">
+                        <div>
+                            <div class="flex items-start justify-between gap-2.5 mb-2">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider ${catColor}">${item.category}</span>
+                                    ${isZLeban ? `<span class="px-2 py-0.5 rounded-full bg-[#0057FF] text-white font-extrabold text-[10px] inline-flex items-center gap-1"><i data-lucide="sparkles" class="w-2.5 h-2.5"></i> Z-Leban</span>`
+                                    : isBlue ? `<span class="px-2 py-0.5 rounded-full bg-[#DBEAFE] text-[#1D4ED8] border border-[#93C5FD] font-extrabold text-[10px] inline-flex items-center gap-1"><i data-lucide="snowflake" class="w-2.5 h-2.5"></i> Dairy / Dessert</span>` : ""}
+                                </div>
+                                <span class="px-3 py-1 rounded-xl font-extrabold text-sm shrink-0 ${priceClass}">₹${item.price}</span>
+                            </div>
+                            <h2 class="font-bold text-base sm:text-lg text-[#1E1916] leading-snug">${item.name}</h2>
+                            <p class="text-xs text-[#6E655F] mt-1.5 line-clamp-2 leading-relaxed">${item.description}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t flex items-center justify-between text-xs font-bold ${borderLine}">
+                            <span class="px-2 py-0.5 rounded-md border ${kcalChip}">${item.nutrition.calories} kcal</span>
+                            <span class="flex items-center gap-1 group-hover:translate-x-0.5 transition-transform ${ctaColor}">
+                                <span>Ingredients</span>
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            gridEl.querySelectorAll("[data-id]").forEach(card => {
+                card.addEventListener("click", () => openDetail(card.dataset.id));
+            });
+            lucide.createIcons();
+        }
+
+        function openDetail(id) {
+            const item = MENU_ITEMS.find(i => i.id === id);
+            if (!item) return;
+
+            const isZLeban = Boolean(item.isZLeban);
+            const isBlue = Boolean(item.isDairyOrDessert);
+            const panel = document.getElementById("detail-panel");
+            const header = document.getElementById("detail-header");
+            const badge = document.getElementById("detail-theme-badge");
+            const nutBox = document.getElementById("detail-nutrition-box");
+            const calEl = document.getElementById("detail-calories");
+            const doneBtn = document.getElementById("detail-done");
+            const pBar = document.getElementById("bar-protein");
+
+            panel.className = isZLeban
+                ? "modal-panel bg-[#EBF2FF] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border-2 border-[#0057FF] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+                : isBlue
+                    ? "modal-panel bg-[#EFF6FF] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border-2 border-[#93C5FD] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+                    : "modal-panel bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-[#E6DFD3] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col";
+
+            header.className = isZLeban
+                ? "p-5 sm:p-6 border-b border-[#7AA7FF] flex items-start justify-between gap-3 shrink-0 bg-[#DBEAFE]"
+                : isBlue
+                    ? "p-5 sm:p-6 border-b border-[#93C5FD] flex items-start justify-between gap-3 shrink-0 bg-[#DBEAFE]/60"
+                    : "p-5 sm:p-6 border-b border-[#E6DFD3] flex items-start justify-between gap-3 shrink-0 bg-[#FAF7F2]";
+
+            if (isZLeban) {
+                badge.className = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0057FF] text-white";
+                badge.innerHTML = `<i data-lucide="sparkles" class="w-3 h-3"></i><span>Z-Leban Blue &amp; White</span>`;
+                nutBox.className = "p-4 rounded-2xl bg-white border border-[#7AA7FF] space-y-3";
+                calEl.className = "font-extrabold text-sm text-[#0057FF]";
+                doneBtn.className = "px-5 py-2.5 rounded-xl bg-[#0057FF] text-white text-xs font-bold shadow-sm transition hover:opacity-95 cursor-pointer";
+                pBar.className = "h-full rounded-full bg-[#0057FF] transition-all duration-500";
+            } else if (isBlue) {
+                badge.className = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#DBEAFE] text-[#1D4ED8] border border-[#93C5FD]";
+                badge.innerHTML = `<i data-lucide="snowflake" class="w-3 h-3"></i><span>Dairy / Dessert</span>`;
+                nutBox.className = "p-4 rounded-2xl bg-[#DBEAFE]/65 border border-[#93C5FD] space-y-3";
+                calEl.className = "font-extrabold text-sm text-[#1D4ED8]";
+                doneBtn.className = "px-5 py-2.5 rounded-xl bg-[#1D4ED8] text-white text-xs font-bold shadow-sm transition hover:opacity-95 cursor-pointer";
+                pBar.className = "h-full rounded-full bg-[#1D4ED8] transition-all duration-500";
+            } else {
+                badge.className = "hidden";
+                nutBox.className = "p-4 rounded-2xl bg-[#FAF7F2] border border-[#E6DFD3] space-y-3";
+                calEl.className = "font-extrabold text-sm text-[#8B1E24]";
+                doneBtn.className = "px-5 py-2.5 rounded-xl bg-[#8B1E24] text-white text-xs font-bold shadow-sm transition hover:opacity-95 cursor-pointer";
+                pBar.className = "h-full rounded-full bg-[#8B1E24] transition-all duration-500";
+            }
+
+            document.getElementById("detail-category").textContent = item.category;
+            document.getElementById("detail-title").textContent = item.name;
+            document.getElementById("detail-price").textContent = `₹${item.price}`;
+            document.getElementById("detail-description").textContent = item.description;
+            document.getElementById("detail-allergens").textContent = `Allergens: ${item.allergens}`;
+            document.getElementById("detail-calories").textContent = `${item.nutrition.calories} kcal`;
+            document.getElementById("detail-protein").textContent = `${item.nutrition.protein}g`;
+            document.getElementById("detail-carbs").textContent = `${item.nutrition.carbs}g`;
+            document.getElementById("detail-fat").textContent = `${item.nutrition.fat}g`;
+
+            const ingPill = isZLeban
+                ? "bg-white border-[#7AA7FF] text-[#0057FF]"
+                : isBlue
+                    ? "bg-white border-[#93C5FD] text-[#1E3A8A]"
+                    : "bg-[#FAF7F2] border-[#E6DFD3] text-[#1E1916]";
+
+            document.getElementById("detail-ingredients").innerHTML = item.ingredients
+                .map(ing => `<span class="px-3 py-1.5 rounded-xl border text-xs font-semibold ${ingPill}">${ing}</span>`)
+                .join("");
+
+            const cBar = document.getElementById("bar-carbs");
+            const fBar = document.getElementById("bar-fat");
+            pBar.style.width = "0%";
+            cBar.style.width = "0%";
+            fBar.style.width = "0%";
+
+            document.getElementById("detail-modal").classList.add("open");
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    pBar.style.width = `${Math.min(100, (item.nutrition.protein / 45) * 100)}%`;
+                    cBar.style.width = `${Math.min(100, (item.nutrition.carbs / 80) * 100)}%`;
+                    fBar.style.width = `${Math.min(100, (item.nutrition.fat / 45) * 100)}%`;
+                }, 50);
+            });
+        }
+
+        function closeDetail() {
+            document.getElementById("detail-modal").classList.remove("open");
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            renderCategories();
+            renderMenu();
+
+            const syncSearch = val => {
+                searchQuery = val;
+                document.getElementById("search-desktop").value = val;
+                document.getElementById("search-mobile").value = val;
+                renderMenu();
+            };
+
+            document.getElementById("search-desktop").addEventListener("input", e => syncSearch(e.target.value));
+            document.getElementById("search-mobile").addEventListener("input", e => syncSearch(e.target.value));
+            document.getElementById("reset-btn").addEventListener("click", () => {
+                activeCategory = "All";
+                syncSearch("");
+                renderCategories();
+                renderMenu();
+            });
+
+            document.getElementById("detail-close").addEventListener("click", closeDetail);
+            document.getElementById("detail-done").addEventListener("click", closeDetail);
+            document.getElementById("detail-modal").addEventListener("click", e => {
+                if (e.target.id === "detail-modal") closeDetail();
+            });
+            window.addEventListener("keydown", e => {
+                if (e.key === "Escape") closeDetail();
+            });
+        });
+    </script>
+</body>
+</html>
